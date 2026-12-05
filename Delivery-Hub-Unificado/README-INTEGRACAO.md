@@ -1,7 +1,7 @@
-# DeliveryHub + Brisa Delivery
+# DeliveryHub + DeliveryHub
 
 - `backend/`: API Next.js, PostgreSQL, Drizzle e Redis; não contém mais páginas ou componentes de interface.
-- `frontend/`: interface Brisa Delivery (Vite/React).
+- `frontend/`: interface DeliveryHub (Vite/React).
 
 ## Executar localmente
 

@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Delivery app
-- The imported Brisa Delivery SPA lives in src/delivery and renders client-only from `/`; it uses sessionStorage and window events.
+- The imported DeliveryHub SPA lives in src/delivery and renders client-only from `/`; it uses sessionStorage and window events.
 - Data comes from the user's own REST API at VITE_API_URL (they host it, e.g. in Docker); no Lovable Cloud backend, by user choice.
 - Visual identity comes from src/design-system; legacy red/orange/amber/yellow/gray Tailwind palettes are remapped to Brisa blues in src/styles.css so all four apps share one look.
 - tsconfig drops exactOptionalPropertyTypes, noUncheckedIndexedAccess and noPropertyAccessFromIndexSignature: the imported delivery code was written without them.

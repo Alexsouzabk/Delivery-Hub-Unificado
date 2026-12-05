@@ -1,4 +1,4 @@
-# Brisa Delivery — Design System
+# DeliveryHub — Design System
 
 **Paleta Azul Institucional · Versão 1.0**
 
@@ -274,4 +274,4 @@ de preto puro, mantendo coerência com a identidade de marca.
 ## Licença
 
 Design system proprietário.
-Para uso em projetos Brisa Delivery e produtos derivados.
+Para uso em projetos DeliveryHub e produtos derivados.

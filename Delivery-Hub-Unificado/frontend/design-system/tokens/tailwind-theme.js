@@ -1,7 +1,7 @@
 /**
  * ═══════════════════════════════════════════════════════════════
  *  DESIGN SYSTEM — TAILWIND THEME EXTENSION
- *  Brisa Delivery · Configuração para Tailwind CSS v3
+ *  DeliveryHub · Configuração para Tailwind CSS v3
  * ───────────────────────────────────────────────────────────────
  *  Uso no tailwind.config.js:
  *

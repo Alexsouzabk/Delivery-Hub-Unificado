@@ -151,7 +151,7 @@
 }
 
 
-/* Brisa Delivery: remaps the legacy warm palette used across all four apps to the institutional blues. */
+/* DeliveryHub: remaps the legacy warm palette used across all four apps to the institutional blues. */
 @theme {
   --color-red-50: #F4F9FF;
   --color-red-100: #DCEEFF;

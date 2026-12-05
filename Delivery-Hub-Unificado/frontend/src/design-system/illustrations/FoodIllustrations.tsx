@@ -1,7 +1,7 @@
 /**
  * ═══════════════════════════════════════════════════════════════
  *  DESIGN SYSTEM — FOOD ILLUSTRATIONS (React / TSX)
- *  Brisa Delivery · Componentes SVG prontos para React
+ *  DeliveryHub · Componentes SVG prontos para React
  * ───────────────────────────────────────────────────────────────
  *  Uso:
  *    import { BurgerIllustration } from "./FoodIllustrations";
