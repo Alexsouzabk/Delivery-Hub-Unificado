@@ -139,3 +139,40 @@ export const storeCoupons = pgTable(
     }),
   ],
 );
+
+export const supportTicketStatus = pgEnum("support_ticket_status", ["open", "in_progress", "resolved"]);
+export const supportRequesterType = pgEnum("support_requester_type", ["customer", "courier", "store"]);
+
+/** Chamado de suporte aberto por cliente, entregador ou loja; atendido pela plataforma. */
+export const supportTickets = pgTable(
+  "support_tickets",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id"),
+    requesterUserId: uuid("requester_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    requesterType: supportRequesterType("requester_type").notNull(),
+    subject: text("subject").notNull(),
+    message: text("message").notNull(),
+    status: supportTicketStatus("status").notNull().default("open"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("support_tickets_status_created_idx").on(t.status, t.createdAt),
+    check("support_tickets_subject_ck", sql`length(btrim(${t.subject})) BETWEEN 3 AND 120`),
+    check("support_tickets_message_ck", sql`length(btrim(${t.message})) BETWEEN 5 AND 2000`),
+    pgPolicy("support_tickets_requester_read", {
+      for: "select",
+      using: sql`app_is_platform() OR ${t.requesterUserId} = app_current_user()`,
+    }),
+    pgPolicy("support_tickets_requester_insert", {
+      for: "insert",
+      withCheck: sql`${t.requesterUserId} = app_current_user() AND ${t.status} = 'open'`,
+    }),
+    pgPolicy("support_tickets_platform_update", {
+      for: "update",
+      using: sql`app_is_platform()`,
+      withCheck: sql`app_is_platform()`,
+    }),
+  ],
+).enableRLS();

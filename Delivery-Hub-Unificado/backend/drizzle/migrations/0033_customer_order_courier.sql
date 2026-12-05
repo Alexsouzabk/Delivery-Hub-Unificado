@@ -2,7 +2,7 @@
 -- SECURITY DEFINER evita abrir as políticas de couriers/delivery_jobs (e a recursão orders <-> delivery_jobs).
 CREATE OR REPLACE FUNCTION app_customer_order_courier(p_order_id uuid)
 RETURNS TABLE(courier_name text, courier_phone text, job_status delivery_job_status)
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp AS $$
   SELECT u.name, c.phone, j.status
   FROM orders o
   JOIN delivery_jobs j ON j.order_id = o.id AND j.status IN ('accepted', 'picked_up', 'in_transit', 'delivered')

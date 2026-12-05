@@ -246,6 +246,20 @@
       "when": 1796438575977,
       "tag": "0034_engagement",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796438625139,
+      "tag": "0035_store_fees",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796438709292,
+      "tag": "0036_support_tickets",
+      "breakpoints": true
     }
   ]
 }

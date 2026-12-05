@@ -4,7 +4,7 @@ import { and, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, withRls } from "@/db";
 import {
-  categories, customerAddresses, notifications, orderItems, orders, products, orderMessages, storeCategories, storeReviews,
+  categories, customerAddresses, notifications, orderItems, orders, products, orderMessages, storeCategories, storeCoupons, storeReviews,
   storeSettings, stores, tenants,
 } from "@/db/schema";
 import { ConflictError, NotFoundError } from "@/lib/errors";
@@ -266,7 +266,7 @@ export async function criarPedido(cliente: ContextoCliente, d: z.infer<typeof pe
   if (d.metodoPagamento !== "pix") {
     throw new NaoConfigurado("No momento só aceitamos PIX. Pagamento com cartão depende da configuração do gateway.");
   }
-  if (d.cupom) throw new ConflictError("Cupons ainda não estão disponíveis para pedidos.");
+  if (d.cupom) throw new ConflictError("A aplicação de cupons no pagamento ainda não está disponível. Finalize o pedido sem o cupom.");
   const loja = await lojaPublicaPorId(d.lojaId);
   const ids = [...new Set(d.itens.map((i) => i.produtoId))];
   const precos = await db
@@ -464,4 +464,44 @@ export async function enviarMensagem(cliente: ContextoCliente, pedidoId: string,
     const [m] = await tx.insert(orderMessages).values({ orderId: pedido.id, senderUserId: cliente.userId, sender: "customer", body: texto }).returning();
     return paraMensagem(m!);
   });
+}
+
+const tiposCupom = { percentage: "percentual", fixed_amount: "valor_fixo", free_delivery: "frete_gratis" } as const;
+
+export const validarCupomSchema = z.object({
+  codigo: z.string().trim().toUpperCase().min(3, "Informe o cupom.").max(30),
+  lojaId: z.uuid(),
+  subtotal: z.number().min(0),
+});
+
+export async function validarCupom(d: z.infer<typeof validarCupomSchema>) {
+  const loja = await lojaPublicaPorId(d.lojaId);
+  const [c] = await db.select().from(storeCoupons).where(and(eq(storeCoupons.storeId, loja.id), eq(storeCoupons.code, d.codigo))).limit(1);
+  if (!c) throw new NotFoundError("Cupom inválido ou expirado.");
+  if (d.subtotal < numero(c.minimumOrderAmount)) {
+    throw new ConflictError(`Este cupom vale para pedidos a partir de R$ ${numero(c.minimumOrderAmount).toFixed(2).replace(".", ",")}.`);
+  }
+  const desconto = c.type === "percentage" ? Math.round(d.subtotal * numero(c.value)) / 100
+    : c.type === "fixed_amount" ? Math.min(d.subtotal, numero(c.value)) : 0;
+  return { desconto, freteGratis: c.type === "free_delivery" };
+}
+
+export async function meusCupons(cliente: ContextoCliente) {
+  const lojasCompradas = await withRls({ scope: "anonymous", userId: cliente.userId }, (tx) =>
+    tx.selectDistinct({ id: orders.storeId }).from(orders).where(eq(orders.customerUserId, cliente.userId)));
+  if (!lojasCompradas.length) return [];
+  const cupons = await db.select({ cupom: storeCoupons, loja: stores.name }).from(storeCoupons)
+    .innerJoin(stores, eq(stores.id, storeCoupons.storeId))
+    .where(inArray(storeCoupons.storeId, lojasCompradas.map((l) => l.id)))
+    .orderBy(storeCoupons.validUntil).limit(50);
+  return cupons.map(({ cupom: c, loja }) => ({
+    id: c.id, codigo: c.code, titulo: loja,
+    descricao: c.type === "percentage" ? `${numero(c.value)}% de desconto`
+      : c.type === "fixed_amount" ? `R$ ${numero(c.value).toFixed(2).replace(".", ",")} de desconto` : "Entrega grátis",
+    validoAte: c.validUntil.toISOString(), tipo: tiposCupom[c.type], valor: numero(c.value),
+  }));
+}
+
+export function indicacaoIndisponivel(): never {
+  throw new NaoConfigurado("O programa de indicação ainda não foi configurado.");
 }

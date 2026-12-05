@@ -286,4 +286,47 @@ d("motoboys e corridas", () => {
     const data = await getCourierPageData(courierCtx);
     expect(data.earnings).toEqual({ total: "3.00", completed: 1 });
   });
+
+  it("API REST: cliente vê o código só após a retirada; loja e entregador nunca veem", async () => {
+    const { setCourierAvailability, dispatchDelivery } = await import("@/modules/couriers/service");
+    const entregador = await import("@/modules/rest/entregador");
+    const cliente = await import("@/modules/rest/cliente");
+    const lojista = await import("@/modules/rest/lojista");
+    const orderId = (await admin.query(
+      `insert into orders(
+        tenant_id,store_id,store_name,customer_id,customer_user_id,checkout_key,public_number,status,
+        customer_name,customer_phone,delivery_address,subtotal,delivery_fee,total,estimated_delivery_minutes,payment_status
+      ) values($1,$2,'Loja Motoboy',$3,$4,$5,$6,'awaiting_courier','Cliente Teste','11999990000',
+        '{"label":"Casa","postalCode":"01000-000","street":"Rua de Teste","number":"10","complement":null,"neighborhood":"Centro","city":"São Paulo","state":"SP","reference":null}',
+        20.00,0.00,20.00,45,'paid') returning id`,
+      [ids.tenant, ids.store, ids.customer, ids.customerUser, randomUUID(), `DH-${run}-3`],
+    )).rows[0].id as string;
+    const clienteCtx = { id: ids.customer, userId: ids.customerUser, name: "Cliente Teste", email: `courier-customer-${run}@teste.com`, phone: "11999990000" };
+
+    await setCourierAvailability(courierCtx, { isOnline: true }, meta);
+    const oferta = await dispatchDelivery(managerCtx, { targetType: "order", targetId: orderId, courierId: ids.courier }, meta);
+    expect((await entregador.disponiveis(courierCtx)).map((e) => e.id)).toContain(oferta.id);
+    expect((await cliente.acompanhamento(clienteCtx, orderId)).codigoEntrega).toBeNull();
+
+    expect((await entregador.aceitar(courierCtx, oferta.id, meta)).status).toBe("aceita");
+    const coletando = await entregador.avancar(courierCtx, oferta.id, "coletando", meta);
+    expect(coletando.status).toBe("coletando");
+
+    const acompanhamento = await cliente.acompanhamento(clienteCtx, orderId);
+    const codigo = await customerCodeFor(orderId);
+    expect(acompanhamento.codigoEntrega).toBe(codigo);
+    expect(acompanhamento.status).toBe("saiu_entrega");
+    expect(acompanhamento.entregador?.nome).toBe("Entregador Um");
+    expect(JSON.stringify(coletando)).not.toContain(codigo);
+    expect(JSON.stringify(await entregador.atual(courierCtx))).not.toContain(codigo);
+    expect(JSON.stringify(await lojista.listarPedidos({ ...managerCtx, permissions: new Set<Permission>([...permissions, "orders:read"]) }, "", "", [orderId]))).not.toContain(codigo);
+
+    await entregador.avancar(courierCtx, oferta.id, "entregando", meta);
+    await expect(entregador.concluir(courierCtx, oferta.id, wrongCode(codigo), meta)).rejects.toThrow();
+    expect((await entregador.concluir(courierCtx, oferta.id, codigo, meta)).status).toBe("concluida");
+    expect((await cliente.acompanhamento(clienteCtx, orderId)).codigoEntrega).toBeNull();
+    expect((await cliente.meusPedidos(clienteCtx)).find((p) => p.id === orderId)?.status).toBe("entregue");
+    expect((await entregador.historico(courierCtx)).map((e) => e.id)).toContain(oferta.id);
+  });
 });
+
