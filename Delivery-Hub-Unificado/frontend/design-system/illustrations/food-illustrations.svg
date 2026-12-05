@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ═══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM — FOOD ILLUSTRATIONS (SVG SPRITE)
+   Brisa Delivery · Família de ilustrações gastronômicas
+
+   Como usar este arquivo como sprite:
+
+   1. INLINE no HTML (recomendado para React, Next.js, Vite):
+      Importe o SVG diretamente e use com <use href="#burger">
+
+   2. SPRITE EXTERNO (para HTML puro):
+      <svg>
+        <use href="food-illustrations.svg#burger" />
+      </svg>
+
+   3. REACT / TSX:
+      Veja o arquivo /illustrations/FoodIllustrations.tsx
+      que exporta cada ícone como componente isolado.
+
+   Paleta usada (alinhada com tokens de cor):
+     Contorno:  var(--color-primary)      → #102D50
+     Texto/ink: var(--text-primary)       → #1C2938
+     Accent:    var(--color-accent-blue)  → #58A9E8
+     Médio:     var(--color-medium-blue)  → #287BB8
+     Claro:     var(--color-light-blue)   → #DCEEFF
+     Escuro:    var(--bg-dark-warm)       → #102D50
+     Branco:    var(--bg-surface)         → #FFFFFF
+
+   IDs disponíveis:
+     #burger · #pizza · #noodles · #veggie · #spicy · #coffee · #empty-tray
+  ═══════════════════════════════════════════════════════════════
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+
+    <!-- ─── BURGER ─────────────────────────────────────────── -->
+    <symbol id="burger" viewBox="0 0 64 64" fill="none">
+      <!-- Pão superior com sementes -->
+      <path d="M16 28C16 20.82 23.16 16 32 16C40.84 16 48 20.82 48 28V30H16V28Z"
+            fill="#58A9E8" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Alface -->
+      <path d="M20 32H44C44 35.87 41.31 39 38 39H26C22.69 39 20 35.87 20 32Z"
+            fill="#287BB8" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Hambúrguer / carne -->
+      <rect x="18" y="39" width="28" height="6" rx="3"
+            fill="#102D50" stroke="#1C2938" stroke-width="2.2"/>
+      <!-- Pão inferior -->
+      <path d="M18 45H46C46 49.42 42.42 53 38 53H26C21.58 53 18 49.42 18 45Z"
+            fill="#174B7A" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Sementes -->
+      <circle cx="25" cy="24" r="1.5" fill="#FFFFFF"/>
+      <circle cx="32" cy="22" r="1.5" fill="#FFFFFF"/>
+      <circle cx="39" cy="24" r="1.5" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- ─── PIZZA ─────────────────────────────────────────── -->
+    <symbol id="pizza" viewBox="0 0 64 64" fill="none">
+      <!-- Fatia -->
+      <path d="M20 14C30 14 39.4 18.43 46 26L33 50C29.17 44.74 21.87 33.94 20 14Z"
+            fill="#DCEEFF" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Crosta -->
+      <path d="M20 14C26.18 15.73 34.72 20.62 46 26"
+            stroke="#102D50" stroke-width="3" stroke-linecap="round"/>
+      <!-- Toppings -->
+      <circle cx="30" cy="26" r="3.3" fill="#102D50"/>
+      <circle cx="27" cy="34" r="2.6" fill="#287BB8"/>
+      <circle cx="36" cy="32" r="2.8" fill="#174B7A"/>
+      <circle cx="31" cy="42" r="2.7" fill="#58A9E8"/>
+      <path d="M25 20C32.4 21.96 38.09 24.09 42 27"
+            stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- ─── NOODLES ───────────────────────────────────────── -->
+    <symbol id="noodles" viewBox="0 0 64 64" fill="none">
+      <!-- Hashi / palitinhos -->
+      <path d="M18 18L42 12" stroke="#1C2938" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22 22L46 16" stroke="#1C2938" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Tigela -->
+      <path d="M14 30H50C49.03 42.89 41.7 50 32 50C22.3 50 14.97 42.89 14 30Z"
+            fill="#DCEEFF" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Borda da tigela -->
+      <path d="M17 30H47" stroke="#102D50" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Noodles em ondas -->
+      <path d="M21 24C21 24 20 28 24 31" stroke="#58A9E8" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M28 23C28 23 27 28 31 31" stroke="#58A9E8" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M35 23C35 23 34 28 38 31" stroke="#58A9E8" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- Toppings -->
+      <circle cx="24" cy="37" r="3" fill="#287BB8"/>
+      <circle cx="34" cy="40" r="3.3" fill="#102D50"/>
+    </symbol>
+
+    <!-- ─── VEGGIE ─────────────────────────────────────────── -->
+    <symbol id="veggie" viewBox="0 0 64 64" fill="none">
+      <!-- Prato -->
+      <path d="M14 34H50C49.03 44.28 41.7 50 32 50C22.3 50 14.97 44.28 14 34Z"
+            fill="#F4F7FB" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17 34H47" stroke="#287BB8" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Folha esquerda -->
+      <path d="M24 19C27.31 19 30 21.69 30 25C30 29.79 26.88 34.69 24 37C21.12 34.69 18 29.79 18 25C18 21.69 20.69 19 24 19Z"
+            fill="#287BB8" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Folha direita -->
+      <path d="M40 16C43.31 16 46 18.69 46 22C46 26.79 42.88 31.69 40 34C37.12 31.69 34 26.79 34 22C34 18.69 36.69 16 40 16Z"
+            fill="#58A9E8" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Nervuras das folhas -->
+      <path d="M24 24C24 28 24 31 24 34" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M40 21C40 25 40 28 40 31" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- ─── SPICY ──────────────────────────────────────────── -->
+    <symbol id="spicy" viewBox="0 0 64 64" fill="none">
+      <!-- Pimenta -->
+      <path d="M24 23C24 17.48 28.48 13 34 13C39.52 13 44 17.48 44 23C44 26.52 42.17 29.62 39.41 31.38C42.52 33.15 44.63 36.51 44.63 40.37C44.63 46.24 39.87 51 34 51C22.95 51 18 43.54 18 34C18 28.3 20.22 24.81 24 23Z"
+            fill="#174B7A" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Cabo verde -->
+      <path d="M30 14C30 10.13 33.13 7 37 7C40.87 7 44 10.13 44 14"
+            stroke="#287BB8" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Brilho interno -->
+      <path d="M25 34C27.33 31.11 31.69 28.22 37 28"
+            stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Detalhe de destaque -->
+      <circle cx="29" cy="39" r="2.4" fill="#58A9E8"/>
+    </symbol>
+
+    <!-- ─── COFFEE ─────────────────────────────────────────── -->
+    <symbol id="coffee" viewBox="0 0 64 64" fill="none">
+      <!-- Vapor -->
+      <path d="M23 14C23 17 21 18.5 21 21" stroke="#102D50" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M31 12C31 16 29 18 29 21" stroke="#102D50" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M39 14C39 17 37 18.5 37 21" stroke="#102D50" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Xícara -->
+      <path d="M16 24H42V38C42 45.18 36.18 51 29 51C21.82 51 16 45.18 16 38V24Z"
+            fill="#DCEEFF" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Alça -->
+      <path d="M42 27H46C49.31 27 52 29.69 52 33C52 36.31 49.31 39 46 39H42"
+            stroke="#1C2938" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Detalhe do café -->
+      <path d="M20 31H38" stroke="#58A9E8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22 36H34" stroke="#102D50" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- ─── EMPTY TRAY ─────────────────────────────────────── -->
+    <symbol id="empty-tray" viewBox="0 0 64 64" fill="none">
+      <!-- Base da bandeja -->
+      <path d="M12 46H52" stroke="#1C2938" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Prato -->
+      <path d="M18 46C18 36.06 24.72 28 33 28C41.28 28 48 36.06 48 46"
+            fill="#DCEEFF" stroke="#1C2938" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Tampa de prato -->
+      <path d="M26 28C26 21.37 31.37 16 38 16C44.63 16 50 21.37 50 28"
+            stroke="#1C2938" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Puxador da tampa -->
+      <circle cx="38" cy="16" r="3.5" fill="#58A9E8" stroke="#1C2938" stroke-width="2"/>
+      <!-- Ornamentos à esquerda -->
+      <path d="M19 21L17 16" stroke="#287BB8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M13 26L8 24" stroke="#287BB8" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- Ornamentos à direita -->
+      <path d="M52 22L56 18" stroke="#174B7A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M53 30H58" stroke="#174B7A" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+
+  </defs>
+</svg>

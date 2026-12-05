@@ -1,0 +1,3 @@
+[{"capability":"code","source":"Delivery-Hub archive (Vite SPA)","outcome":"ported to TanStack at /","status":"migrated","next_action":"none"},
+{"capability":"design","source":"design-system folder","outcome":"applied to all 4 apps","status":"migrated","next_action":"none"},
+{"capability":"database/auth","source":"external REST API (VITE_API_URL)","outcome":"preserved; user hosts API in Docker (user choice)","status":"pending","next_action":"user provides public API URL"}]

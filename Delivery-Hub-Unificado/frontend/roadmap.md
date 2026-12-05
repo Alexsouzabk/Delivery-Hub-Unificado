@@ -1,0 +1,3 @@
+- [x] Migrar Delivery-Hub
+- [x] Aplicar design-system aos 4 apps
+- [ ] Banco (API própria em Docker): aguarda URL pública da API

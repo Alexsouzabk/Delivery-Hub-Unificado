@@ -1,0 +1,121 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM — COLOR TOKENS
+ *  Brisa Delivery · Paleta Azul Institucional
+ * ───────────────────────────────────────────────────────────────
+ *  Como usar:
+ *    1. Importe este arquivo no topo do seu CSS principal:
+ *         @import "./tokens/colors.css";
+ *    2. Use as variáveis diretamente nas suas classes:
+ *         color: var(--color-primary);
+ *         background: var(--bg-canvas);
+ *    3. Para Tailwind 4: importe antes de @import "tailwindcss";
+ *
+ *  Compatibilidade:
+ *    ✅ CSS puro (qualquer projeto)
+ *    ✅ Tailwind CSS (v3 e v4)
+ *    ✅ React / Vue / Angular / Svelte
+ *    ✅ Next.js / Nuxt / Astro
+ *    ✅ Design tokens para Figma (via Style Dictionary)
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────
+     1. PALETA BASE — Cores brutas da marca
+     ───────────────────────────────────────── */
+
+  --color-primary:          #102D50;   /* Azul-marinho — cor âncora da identidade */
+  --color-institutional:    #174B7A;   /* Azul institucional — botões, links ativos */
+  --color-medium-blue:      #287BB8;   /* Azul médio — destaques, ícones, badges */
+  --color-light-blue:       #DCEEFF;   /* Azul claro — fundos de chips, inputs, pills */
+  --color-accent-blue:      #58A9E8;   /* Azul de destaque — hover, ornamentos, estrelas */
+  --color-white:            #FFFFFF;   /* Branco puro — superfícies, cards */
+  --color-background:       #F4F7FB;   /* Fundo canvas geral da aplicação */
+  --color-text:             #1C2938;   /* Texto principal — alto contraste */
+  --color-text-secondary:   #718096;   /* Texto auxiliar — descrições, metadados */
+  --color-borders:          #E2EAF2;   /* Bordas e divisores suaves */
+
+
+  /* ─────────────────────────────────────────
+     2. ALIASES SEMÂNTICOS — Papel funcional
+        Renomear sem mudar o código de UI
+     ───────────────────────────────────────── */
+
+  /* Fundos */
+  --bg-canvas:              var(--color-background);    /* Fundo geral da página */
+  --bg-surface:             var(--color-white);         /* Superfície de cards e modais */
+  --bg-surface-alt:         var(--color-light-blue);    /* Fundo alternativo suave */
+  --bg-dark:                var(--color-primary);       /* Fundos escuros (banners, navs) */
+
+  /* Ações */
+  --action-primary:         var(--color-institutional); /* Botão principal CTA */
+  --action-primary-hover:   var(--color-medium-blue);   /* Estado hover do botão */
+  --action-secondary:       var(--color-accent-blue);   /* Ação secundária / badge */
+  --action-secondary-light: var(--color-light-blue);    /* Fundo de botão ghost */
+
+  /* Texto */
+  --text-primary:           var(--color-text);          /* Títulos e texto principal */
+  --text-secondary:         var(--color-text-secondary);/* Descrições e metadados */
+  --text-tertiary:          rgba(113, 128, 150, 0.78);  /* Placeholders e dicas */
+  --text-inverse:           var(--color-white);         /* Texto sobre fundo escuro */
+  --text-accent:            var(--color-accent-blue);   /* Links e destaques inline */
+
+  /* Bordas */
+  --border-default:         var(--color-borders);       /* Borda padrão de cards */
+  --border-active:          var(--color-institutional); /* Borda de elemento ativo */
+  --border-subtle:          rgba(226, 234, 242, 0.65);  /* Borda muito sutil / divisor */
+
+  /* Ícones */
+  --icon-primary:           var(--color-primary);       /* Ícone padrão */
+  --icon-secondary:         var(--color-text-secondary);/* Ícone inativo */
+  --icon-accent:            var(--color-accent-blue);   /* Ícone destacado */
+
+
+  /* ─────────────────────────────────────────
+     3. ESTADOS — Feedback de sistema
+     ───────────────────────────────────────── */
+
+  --state-success:          #287BB8;   /* Sucesso — reutiliza azul médio */
+  --state-success-bg:       #DCEEFF;   /* Fundo de feedback de sucesso */
+  --state-warning:          #E8A958;   /* Aviso — âmbar neutro */
+  --state-warning-bg:       #FEF7E6;   /* Fundo de aviso */
+  --state-error:            #D95757;   /* Erro — vermelho neutro */
+  --state-error-bg:         #FDEAEA;   /* Fundo de erro */
+  --state-info:             var(--color-accent-blue);   /* Informação */
+  --state-info-bg:          var(--color-light-blue);    /* Fundo de informação */
+
+
+  /* ─────────────────────────────────────────
+     4. GRADIENTES — Pronto para usar
+     ───────────────────────────────────────── */
+
+  --gradient-hero:
+    radial-gradient(circle at top, rgba(88, 169, 232, 0.22), transparent 30%),
+    linear-gradient(180deg, rgba(220, 238, 255, 0.55) 0%, var(--color-background) 24%);
+
+  --gradient-card-blue:
+    linear-gradient(135deg, var(--color-light-blue) 0%, var(--color-white) 60%, var(--color-background) 100%);
+
+  --gradient-dark-banner:
+    linear-gradient(135deg, var(--color-primary) 0%, var(--color-institutional) 100%);
+
+  --gradient-image-scrim:
+    linear-gradient(to top, rgba(16, 45, 80, 0.75) 0%, rgba(16, 45, 80, 0.12) 50%, transparent 100%);
+
+
+  /* ─────────────────────────────────────────
+     5. OPACIDADES — Variantes alpha prontas
+     ───────────────────────────────────────── */
+
+  --color-primary-08:       rgba(16, 45, 80, 0.08);
+  --color-primary-12:       rgba(16, 45, 80, 0.12);
+  --color-primary-20:       rgba(16, 45, 80, 0.20);
+  --color-accent-16:        rgba(88, 169, 232, 0.16);
+  --color-accent-24:        rgba(88, 169, 232, 0.24);
+  --color-white-10:         rgba(255, 255, 255, 0.10);
+  --color-white-18:         rgba(255, 255, 255, 0.18);
+  --color-white-80:         rgba(255, 255, 255, 0.80);
+
+}

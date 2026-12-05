@@ -1,0 +1,2 @@
+DROP INDEX "cash_registers_operator_open_uq";--> statement-breakpoint
+CREATE UNIQUE INDEX "cash_registers_store_open_uq" ON "cash_registers" USING btree ("store_id") WHERE "cash_registers"."status" = 'open';--> statement-breakpoint

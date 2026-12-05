@@ -1,0 +1,128 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM — SPACING · RADIUS · SHADOW TOKENS
+ *  Brisa Delivery · Espaçamentos, cantos e sombras
+ * ───────────────────────────────────────────────────────────────
+ *  Escala de espaço baseada em múltiplos de 4px.
+ *  Sombras usam a cor primária (#102D50) no lugar de preto puro
+ *  para manter coerência com a identidade de marca azul-marinho.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────
+     1. ESPAÇAMENTO — Escala 4px
+     ───────────────────────────────────────── */
+
+  --space-0:    0px;
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:    12px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-10:   40px;
+  --space-12:   48px;
+  --space-14:   56px;
+  --space-16:   64px;
+  --space-20:   80px;
+  --space-24:   96px;
+
+  /* Alias semânticos de espaçamento */
+  --space-touch-min:   44px;   /* Área mínima de toque WCAG (44×44px) */
+  --space-section-gap: 32px;   /* Espaço entre seções verticais */
+  --space-card-pad:    20px;   /* Padding interno padrão de card */
+  --space-card-gap:    16px;   /* Gap entre cards em lista */
+  --space-inline-gap:  12px;   /* Espaço entre ícone e label na mesma linha */
+
+
+  /* ─────────────────────────────────────────
+     2. BORDER-RADIUS — Cantos arredondados
+     ───────────────────────────────────────── */
+
+  --radius-none:      0px;
+  --radius-xs:        6px;    /* Tags muito pequenas */
+  --radius-sm:        10px;   /* Badges e chips inline */
+  --radius-md:        16px;   /* Botões e inputs */
+  --radius-lg:        22px;   /* Cards compactos e pills */
+  --radius-xl:        28px;   /* Cards de restaurante e seções */
+  --radius-2xl:       36px;   /* Modais e sheets */
+  --radius-pill:      9999px; /* Completamente arredondado */
+
+  /* Alias semânticos de radius */
+  --radius-button:     var(--radius-md);    /* Botão padrão CTA */
+  --radius-input:      var(--radius-md);    /* Campo de texto e busca */
+  --radius-card-sm:    var(--radius-lg);    /* Card de linha / compacto */
+  --radius-card-lg:    var(--radius-xl);    /* Card de destaque / featured */
+  --radius-modal:      var(--radius-2xl);   /* Bottom sheet e diálogos */
+  --radius-chip:       var(--radius-pill);  /* Filtros e labels pills */
+  --radius-avatar:     var(--radius-md);    /* Avatar de usuário / restaurante */
+
+
+  /* ─────────────────────────────────────────
+     3. SOMBRAS — Tons azul-marinho
+        Cor base: rgba(16, 45, 80, x)
+     ───────────────────────────────────────── */
+
+  /* Uso interno (cards comuns) */
+  --shadow-xs:   0 2px 8px rgba(16, 45, 80, 0.04);
+
+  /* Card em repouso */
+  --shadow-sm:   0 8px 22px rgba(16, 45, 80, 0.05);
+
+  /* Card com hover suave */
+  --shadow-md:   0 16px 38px rgba(16, 45, 80, 0.08);
+
+  /* Card em destaque ou floating */
+  --shadow-lg:   0 24px 56px rgba(16, 45, 80, 0.12);
+
+  /* Modal, bottom sheet */
+  --shadow-xl:   0 36px 80px rgba(16, 45, 80, 0.18);
+
+  /* Banner e elementos hero */
+  --shadow-2xl:  0 48px 110px rgba(16, 45, 80, 0.22);
+
+  /* Foco de acessibilidade (outline + ring) */
+  --shadow-focus:  0 0 0 4px rgba(88, 169, 232, 0.28);
+
+  /* Alias semânticos de sombra */
+  --shadow-card:        var(--shadow-sm);    /* Card em repouso */
+  --shadow-card-hover:  var(--shadow-md);    /* Card com hover */
+  --shadow-card-active: var(--shadow-lg);    /* Card em destaque */
+  --shadow-modal:       var(--shadow-xl);    /* Modal / sheet */
+  --shadow-banner:      var(--shadow-2xl);   /* Elemento hero */
+
+
+  /* ─────────────────────────────────────────
+     4. TRANSIÇÕES — Padrões de animação
+     ───────────────────────────────────────── */
+
+  --transition-fast:    all 0.14s ease;
+  --transition-base:    all 0.22s ease;
+  --transition-smooth:  all 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-spring:  all 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Para transformações específicas */
+  --transition-transform-fast:   transform 0.14s ease;
+  --transition-transform-base:   transform 0.22s ease;
+  --transition-transform-spring: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+
+  /* ─────────────────────────────────────────
+     5. Z-INDEX — Camadas de profundidade
+     ───────────────────────────────────────── */
+
+  --z-below:      -1;
+  --z-base:        0;
+  --z-raised:     10;
+  --z-dropdown:   20;
+  --z-sticky:     30;
+  --z-overlay:    40;
+  --z-modal:      50;
+  --z-toast:      60;
+  --z-tooltip:    70;
+
+}

@@ -1,0 +1,150 @@
+/**
+ * ═══════════════════════════════════════════════════════════════
+ *  DESIGN SYSTEM — BASE & RESET
+ *  Brisa Delivery · Normalização e estilos globais
+ * ───────────────────────────────────────────────────────────────
+ *  Ordem de importação recomendada no seu CSS principal:
+ *
+ *    @import "./tokens/colors.css";
+ *    @import "./tokens/typography.css";
+ *    @import "./tokens/spacing-radius-shadow.css";
+ *    @import "./utilities/base.css";
+ *    @import "./utilities/components.css";
+ *
+ *  Sem Tailwind: importe nessa ordem acima.
+ *  Com Tailwind 4: adicione @import "tailwindcss"; logo após os tokens.
+ * ═══════════════════════════════════════════════════════════════
+ */
+
+
+/* ─────────────────────────────────────────
+   1. RESET — Consistência entre browsers
+   ───────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-canvas);
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(88, 169, 232, 0.18), transparent 28%),
+    linear-gradient(
+      180deg,
+      rgba(220, 238, 255, 0.5) 0%,
+      rgba(244, 247, 251, 1) 22%,
+      rgba(244, 247, 251, 1) 100%
+    );
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+
+/* ─────────────────────────────────────────
+   2. FOCO — Acessibilidade keyboard
+   ───────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+
+/* ─────────────────────────────────────────
+   3. SELEÇÃO DE TEXTO
+   ───────────────────────────────────────── */
+
+::selection {
+  background: rgba(88, 169, 232, 0.22);
+  color: var(--text-primary);
+}
+
+
+/* ─────────────────────────────────────────
+   4. SCROLLBAR — Estilo discreto
+   ───────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-borders);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-borders) var(--color-background);
+}

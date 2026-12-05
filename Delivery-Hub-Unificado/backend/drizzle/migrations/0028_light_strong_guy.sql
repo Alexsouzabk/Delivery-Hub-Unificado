@@ -1,0 +1,2 @@
+ALTER TABLE "products" ADD COLUMN "preparation_time_minutes" integer DEFAULT 20 NOT NULL;--> statement-breakpoint
+ALTER TABLE "products" ADD CONSTRAINT "products_preparation_time_ck" CHECK ("products"."preparation_time_minutes" BETWEEN 1 AND 180);

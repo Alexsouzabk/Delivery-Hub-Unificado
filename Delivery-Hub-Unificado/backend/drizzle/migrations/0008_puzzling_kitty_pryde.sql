@@ -1,0 +1,2 @@
+ALTER TABLE "order_status_history" ADD CONSTRAINT "order_status_history_cancel_reason_ck" CHECK ("order_status_history"."to_status" <> 'cancelled' OR length(btrim("order_status_history"."reason")) BETWEEN 5 AND 500);--> statement-breakpoint
+ALTER TABLE "orders" ADD CONSTRAINT "orders_cancel_reason_ck" CHECK ("orders"."status" <> 'cancelled' OR length(btrim("orders"."cancellation_reason")) BETWEEN 5 AND 500);
