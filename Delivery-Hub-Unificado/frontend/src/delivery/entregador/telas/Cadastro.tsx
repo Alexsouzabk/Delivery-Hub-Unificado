@@ -1,3 +1,5 @@
+import { BatteryCharging, Bike, Car, Check, Circle, ClipboardList, Cloud, Hourglass, MapPin, Motorbike, PartyPopper, Scooter, Store, TriangleAlert } from 'lucide-react';
+import { Tile, type Icone } from '../../ui';
 import { useEffect, useMemo, useState } from 'react';
 import { Ctx } from '../ctx';
 import { TelaCadastro, EnvioFoto, CabecalhoCadastro } from '../componentes';
@@ -97,15 +99,15 @@ export function CadastroSenha({ ir, atualizarCadastro }: Ctx) {
       <CampoSenha rotulo="Senha" autoComplete="new-password" value={senha} onChange={x => { setSenha(x); setErro(null); }} />
       <CampoSenha rotulo="Confirme a senha" autoComplete="new-password" value={conf} onChange={x => { setConf(x); setErro(null); }} />
       {senha.length > 0 && <div className="bg-gray-50 rounded-xl p-4 space-y-2"><p className="text-xs font-semibold text-gray-600">Sua senha deve conter:</p>
-        {reqs.map(r => <div key={r.rotulo} className="flex items-center gap-2 text-xs"><span className={r.ok ? 'text-green-500' : 'text-gray-300'}>{r.ok ? '✓' : '○'}</span><span className={r.ok ? 'text-green-600' : 'text-gray-400'}>{r.rotulo}</span></div>)}</div>}
+        {reqs.map(r => <div key={r.rotulo} className="flex items-center gap-2 text-xs"><span className={r.ok ? 'text-green-500' : 'text-gray-300'}>{r.ok ? <Check className="ico" aria-hidden /> : <Circle className="ico" aria-hidden />}</span><span className={r.ok ? 'text-green-600' : 'text-gray-400'}>{r.rotulo}</span></div>)}</div>}
     </TelaCadastro>
   );
 }
 
 /* 4 ── Tipo de entrega */
-const tipos: { id: TipoEntrega; titulo: string; texto: string; icone: string }[] = [
-  { id: 'nuvem', titulo: 'Nuvem', texto: 'Trabalhe no horário que quiser, em qualquer região atendida.', icone: '☁️' },
-  { id: 'fixo', titulo: 'Fixo em restaurante', texto: 'Já trabalha em um restaurante parceiro? Use o app para as entregas dele.', icone: '🏪' },
+const tipos: { id: TipoEntrega; titulo: string; texto: string; icone: Icone }[] = [
+  { id: 'nuvem', titulo: 'Nuvem', texto: 'Trabalhe no horário que quiser, em qualquer região atendida.', icone: Cloud },
+  { id: 'fixo', titulo: 'Fixo em restaurante', texto: 'Já trabalha em um restaurante parceiro? Use o app para as entregas dele.', icone: Store },
 ];
 export function CadastroTipo({ ir, cadastro, atualizarCadastro }: Ctx) {
   const [sel, setSel] = useState<TipoEntrega[]>(cadastro.tipoEntrega);
@@ -115,7 +117,7 @@ export function CadastroTipo({ ir, cadastro, atualizarCadastro }: Ctx) {
       rodape={<Botao bloco disabled={sel.length === 0} onClick={() => { atualizarCadastro({ tipoEntrega: sel }); ir('cadastro-regiao'); }}>CONFIRMAR</Botao>}>
       {tipos.map(t => { const ativo = sel.includes(t.id); return (
         <button key={t.id} type="button" onClick={() => alternar(t.id)} aria-pressed={ativo} className={cn('w-full text-left rounded-2xl border-2 p-4 transition', ativo ? 'border-red-500 bg-red-50' : 'border-gray-200')}>
-          <div className="flex items-center gap-3"><span className="text-2xl">{t.icone}</span><h3 className={cn('font-bold text-sm flex-1', ativo && 'text-red-600')}>{t.titulo}</h3><span className={cn('w-6 h-6 rounded-full border-2 flex items-center justify-center text-white text-xs', ativo ? 'bg-red-500 border-red-500' : 'border-gray-300')}>{ativo && '✓'}</span></div>
+          <div className="flex items-center gap-3"><Tile icone={t.icone} tamanho={44} /><h3 className={cn('font-bold text-sm flex-1', ativo && 'text-red-600')}>{t.titulo}</h3><span className={cn('w-6 h-6 rounded-full border-2 flex items-center justify-center text-white text-xs', ativo ? 'bg-red-500 border-red-500' : 'border-gray-300')}>{ativo && <Check className="ico" aria-hidden />}</span></div>
           <p className="text-xs text-gray-500 mt-2">{t.texto}</p></button>); })}
     </TelaCadastro>
   );
@@ -130,17 +132,17 @@ export function CadastroRegiao({ ir, cadastro, atualizarCadastro }: Ctx) {
     <TelaCadastro passo={5} aoVoltar={() => ir('cadastro-tipo')} titulo="Onde você quer entregar?" subtitulo="Escolha a região de atendimento."
       rodape={<Botao bloco disabled={!sel} onClick={() => { atualizarCadastro({ regiao: sel }); ir('cadastro-veiculo'); }}>PRÓXIMO</Botao>}>
       <Campo placeholder="Buscar região" value={busca} onChange={setBusca} />
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={lista.length === 0} iconeVazio="📍" tituloVazio={req.data.length ? 'Nenhuma região encontrada' : 'Nenhuma região disponível'} textoVazio={req.semApi ? 'A API ainda não está configurada.' : undefined}>
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={lista.length === 0} iconeVazio={MapPin} tituloVazio={req.data.length ? 'Nenhuma região encontrada' : 'Nenhuma região disponível'} textoVazio={req.semApi ? 'A API ainda não está configurada.' : undefined}>
         <div className="rounded-xl border border-gray-100 max-h-80 overflow-y-auto">{lista.map(r => (
-          <button key={r} type="button" onClick={() => setSel(r)} className={cn('w-full text-left px-4 py-3 border-b border-gray-50 text-sm flex justify-between', sel === r ? 'bg-red-50 text-red-600 font-semibold' : 'text-gray-700 hover:bg-gray-50')}>{r}{sel === r && '✓'}</button>))}</div>
+          <button key={r} type="button" onClick={() => setSel(r)} className={cn('w-full text-left px-4 py-3 border-b border-gray-50 text-sm flex justify-between', sel === r ? 'bg-red-50 text-red-600 font-semibold' : 'text-gray-700 hover:bg-gray-50')}>{r}{sel === r && <Check className="ico" aria-hidden />}</button>))}</div>
       </Carga>
     </TelaCadastro>
   );
 }
 
 /* 6 ── Veículo (+ CNH e placa quando motorizado) */
-const veiculos: { id: Veiculo; icone: string; motor: boolean }[] = [
-  { id: 'bicicleta', icone: '🚲', motor: false }, { id: 'moto', icone: '🏍️', motor: true }, { id: 'patinete', icone: '🛴', motor: false }, { id: 'carro', icone: '🚗', motor: true }, { id: 'ebike', icone: '⚡', motor: false },
+const veiculos: { id: Veiculo; icone: Icone; motor: boolean }[] = [
+  { id: 'bicicleta', icone: Bike, motor: false }, { id: 'moto', icone: Motorbike, motor: true }, { id: 'patinete', icone: Scooter, motor: false }, { id: 'carro', icone: Car, motor: true }, { id: 'ebike', icone: BatteryCharging, motor: false },
 ];
 export function CadastroVeiculo({ ir, cadastro, atualizarCadastro }: Ctx) {
   const [veic, setVeic] = useState<Veiculo | ''>(cadastro.veiculo);
@@ -152,12 +154,12 @@ export function CadastroVeiculo({ ir, cadastro, atualizarCadastro }: Ctx) {
       rodape={<Botao bloco disabled={!veic} carregando={f.enviando} onClick={avancar}>PRÓXIMO</Botao>}>
       <div className="grid grid-cols-3 gap-3">{veiculos.map(x => (
         <button key={x.id} type="button" onClick={() => setVeic(x.id)} aria-pressed={veic === x.id} className={cn('flex flex-col items-center gap-2 py-5 rounded-2xl border-2 transition', veic === x.id ? 'border-red-500 bg-red-50' : 'border-gray-200 bg-gray-50')}>
-          <span className="text-3xl">{x.icone}</span><span className={cn('text-xs font-semibold', veic === x.id ? 'text-red-600' : 'text-gray-600')}>{rotuloVeiculo[x.id]}</span></button>))}</div>
+          <x.icone size={28} strokeWidth={1.75} aria-hidden /><span className={cn('text-xs font-semibold', veic === x.id ? 'text-red-600' : 'text-gray-600')}>{rotuloVeiculo[x.id]}</span></button>))}</div>
       {veic && (motor ? <>
-        <div className="bg-gray-50 border border-gray-100 rounded-xl p-4 text-xs text-gray-600">📋 Para {rotuloVeiculo[veic].toLowerCase()} é necessária CNH válida (categoria {veic === 'moto' ? 'A' : 'B'}) e o veículo no seu nome ou com autorização.</div>
+        <div className="bg-gray-50 border border-gray-100 rounded-xl p-4 text-xs text-gray-600"><ClipboardList className="ico" aria-hidden /> Para {rotuloVeiculo[veic].toLowerCase()} é necessária CNH válida (categoria {veic === 'moto' ? 'A' : 'B'}) e o veículo no seu nome ou com autorização.</div>
         <Campo rotulo="Número da CNH" inputMode="numeric" value={f.valores.cnh} onChange={x => f.definir('cnh', x)} mascara={x => somenteDigitos(x).slice(0, 11)} erro={f.erros.cnh} placeholder="11 dígitos" />
         <Campo rotulo="Placa" value={f.valores.placa} onChange={x => f.definir('placa', x)} mascara={mascaraPlaca} erro={f.erros.placa} placeholder="ABC1D23" />
-      </> : <div className="bg-gray-50 border border-gray-100 rounded-xl p-4 text-xs text-gray-600">📋 Para este veículo, envie uma foto do RG (frente e verso) na próxima etapa.</div>)}
+      </> : <div className="bg-gray-50 border border-gray-100 rounded-xl p-4 text-xs text-gray-600"><ClipboardList className="ico" aria-hidden /> Para este veículo, envie uma foto do RG (frente e verso) na próxima etapa.</div>)}
       <AlertaErro mensagem={f.erroGeral} />
     </TelaCadastro>
   );
@@ -236,7 +238,7 @@ export function CadastroAnalise({ ir, perfil, recarregarPerfil, sairDaConta }: C
     <div className="flex flex-col min-h-screen bg-white fade-in">
       <CabecalhoCadastro aoVoltar={() => ir('boas-vindas')} titulo="Análise do cadastro" />
       <div className="px-5 py-4 flex-1 space-y-4">
-        <div className="text-center"><div className="text-5xl mb-2">{status === 'aprovado' ? '🎉' : status === 'reprovado' ? '⚠️' : '⏳'}</div>
+        <div className="text-center"><div className="text-5xl mb-2">{status === 'aprovado' ? <PartyPopper className="ico" aria-hidden /> : status === 'reprovado' ? <TriangleAlert className="ico" aria-hidden /> : <Hourglass className="ico" aria-hidden />}</div>
           <h2 className="font-bold text-lg text-gray-800">{status === 'aprovado' ? 'Cadastro aprovado!' : status === 'reprovado' ? 'Precisamos de ajustes' : 'Estamos analisando seus dados'}</h2>
           <p className="text-sm text-gray-500 mt-1">{status === 'aprovado' ? 'Você já pode começar a entregar.' : status === 'reprovado' ? perfil?.motivoReprovacao ?? 'Reenvie os documentos solicitados.' : 'Você será avisado assim que a análise terminar.'}</p></div>
         {perfil && <div className="bg-gray-50 border border-gray-100 rounded-2xl p-4 text-sm space-y-1">

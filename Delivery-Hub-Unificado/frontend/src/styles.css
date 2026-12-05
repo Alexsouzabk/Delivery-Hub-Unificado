@@ -239,3 +239,7 @@ h1, h2, h3, .font-black { font-family: var(--font-family-display); }
     color: var(--color-foreground);
   }
 }
+
+/* Ícones Lucide inline em texto: mesma altura da linha, traço fino. */
+.ico { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: 0.3em; stroke-width: 1.75; flex-shrink: 0; }
+.font-display { font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; }

@@ -1,3 +1,4 @@
+import { BellRing, Bike, ChartColumn, HandCoins, Landmark, Plus, ShieldCheck, Store, TrendingUp, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import PainelShell, { ItemMenu } from '../painel/PainelShell';
 import LoginPainel from '../painel/LoginPainel';
@@ -13,16 +14,16 @@ import { AlertaErro, AlertaSucesso, AvisoSemApi, Botao, Campo, Carga, Cartao, Co
 
 type Aba = 'visao' | 'parceiros' | 'comissoes' | 'repasses';
 const menu: ItemMenu<Aba>[] = [
-  { id: 'visao', rotulo: 'Visão geral', icone: '📊' }, { id: 'parceiros', rotulo: 'Parceiros (lojas)', icone: '🏪' },
-  { id: 'comissoes', rotulo: 'Comissões', icone: '💸' }, { id: 'repasses', rotulo: 'Repasses', icone: '🏦' },
+  { id: 'visao', rotulo: 'Visão geral', icone: ChartColumn }, { id: 'parceiros', rotulo: 'Parceiros (lojas)', icone: Store },
+  { id: 'comissoes', rotulo: 'Comissões', icone: HandCoins }, { id: 'repasses', rotulo: 'Repasses', icone: Landmark },
 ];
 
 export default function AdminApp({ aoSair }: { aoSair: () => void }) {
   const { logado, aoEntrar, sair } = useSessao('admin');
   const [aba, setAba] = useState<Aba>('visao');
-  if (!logado) return <LoginPainel perfil="admin" titulo="Admin Master" subtitulo="Gestão global da rede" icone="⚡" aoEntrar={aoEntrar} aoVoltar={aoSair} />;
+  if (!logado) return <LoginPainel perfil="admin" titulo="Admin Master" subtitulo="Gestão global da rede" icone={ShieldCheck} aoEntrar={aoEntrar} aoVoltar={aoSair} />;
   return (
-    <PainelShell marca="Admin Master" subtitulo="Plataforma" icone="⚡" itens={menu} ativo={aba} aoNavegar={setAba} aoSair={async () => { await sair(); aoSair(); }} titulo={menu.find(m => m.id === aba)!.rotulo} nomeUsuario="Admin">
+    <PainelShell marca="Admin Master" subtitulo="Plataforma" icone={ShieldCheck} itens={menu} ativo={aba} aoNavegar={setAba} aoSair={async () => { await sair(); aoSair(); }} titulo={menu.find(m => m.id === aba)!.rotulo} nomeUsuario="Admin">
       {aba === 'visao' && <Visao />}{aba === 'parceiros' && <Parceiros />}{aba === 'comissoes' && <Comissoes />}{aba === 'repasses' && <Repasses />}
     </PainelShell>
   );
@@ -36,13 +37,13 @@ function Visao() {
   return (
     <div className="space-y-6">
       {req.semApi && <AvisoSemApi />}
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!m} iconeVazio="📊" tituloVazio="Sem métricas ainda" textoVazio="Os números aparecem assim que a plataforma registrar pedidos.">
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!m} iconeVazio={ChartColumn} tituloVazio="Sem métricas ainda" textoVazio="Os números aparecem assim que a plataforma registrar pedidos.">
         {m && <>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <Indicador icone="💰" rotulo="Faturamento total (GMV)" valor={moeda(m.gmv)} />
-            <Indicador icone="📈" rotulo="Comissão líquida acumulada" valor={moeda(m.comissaoLiquida)} />
-            <Indicador icone="🏪" rotulo="Lojas parceiras ativas" valor={numero(m.lojasAtivas)} />
-            <Indicador icone="🛵" rotulo="Entregadores online" valor={numero(m.entregadoresOnline)} />
+            <Indicador icone={Wallet} rotulo="Faturamento total (GMV)" valor={moeda(m.gmv)} />
+            <Indicador icone={TrendingUp} rotulo="Comissão líquida acumulada" valor={moeda(m.comissaoLiquida)} />
+            <Indicador icone={Store} rotulo="Lojas parceiras ativas" valor={numero(m.lojasAtivas)} />
+            <Indicador icone={Bike} rotulo="Entregadores online" valor={numero(m.entregadoresOnline)} />
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Cartao className="p-6"><h3 className="font-bold text-gray-800 mb-6">Pedidos por dia (últimos 30 dias)</h3>
@@ -91,8 +92,8 @@ function Parceiros() {
   return (
     <div className="space-y-5">
       {req.semApi && <AvisoSemApi />}<AlertaErro mensagem={erro} />
-      <div className="flex justify-between items-center"><p className="text-sm text-gray-500">{req.data.length} loja(s)</p><Botao onClick={() => { f.resetar(); setNovo(true); }}>➕ Adicionar loja</Botao></div>
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0} iconeVazio="🏪" tituloVazio="Nenhuma loja cadastrada" textoVazio="Cadastre o primeiro restaurante parceiro.">
+      <div className="flex justify-between items-center"><p className="text-sm text-gray-500">{req.data.length} loja(s)</p><Botao onClick={() => { f.resetar(); setNovo(true); }}><Plus className="ico" aria-hidden /> Adicionar loja</Botao></div>
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0} iconeVazio={Store} tituloVazio="Nenhuma loja cadastrada" textoVazio="Cadastre o primeiro restaurante parceiro.">
         <Cartao className="overflow-x-auto"><table className="w-full text-left text-sm">
           <thead className="bg-gray-50 text-gray-500 text-xs uppercase"><tr>{['Restaurante', 'Cidade', 'Status', 'Vendas (mês)', 'Comissão', 'Ações'].map(h => <th key={h} className="px-5 py-3 font-semibold">{h}</th>)}</tr></thead>
           <tbody className="divide-y divide-gray-50">{req.data.map(l => (
@@ -154,9 +155,9 @@ function Repasses() {
   return (
     <div className="space-y-6">
       {req.semApi && <AvisoSemApi />}
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!r} iconeVazio="🏦" tituloVazio="Sem repasses" textoVazio="Os repasses aparecem após as primeiras vendas concluídas.">
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!r} iconeVazio={Landmark} tituloVazio="Sem repasses" textoVazio="Os repasses aparecem após as primeiras vendas concluídas.">
         {r && <>
-          <div className="bg-red-50 border border-red-100 p-5 rounded-2xl text-sm text-red-700 font-semibold">🔔 {r.proximaRodada ? `Próxima rodada de pagamentos: ${dataCurta(r.proximaRodada)}` : 'Nenhuma rodada de pagamentos agendada.'}</div>
+          <div className="bg-red-50 border border-red-100 p-5 rounded-2xl text-sm text-red-700 font-semibold"><BellRing className="ico" aria-hidden /> {r.proximaRodada ? `Próxima rodada de pagamentos: ${dataCurta(r.proximaRodada)}` : 'Nenhuma rodada de pagamentos agendada.'}</div>
           <Cartao className="overflow-hidden"><div className="p-5 border-b border-gray-100 font-bold text-gray-800">Repasses pendentes (total: {moeda(r.totalPendente)})</div>
             {r.itens.length === 0 ? <p className="text-gray-400 text-center py-10 text-sm">Nenhum repasse pendente.</p> : (
               <div className="divide-y divide-gray-50">{r.itens.map(i => (

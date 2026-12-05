@@ -1,3 +1,6 @@
+import { ArrowLeft, Banknote, ChevronDown, Clock3, CreditCard, HandCoins, MapPin, QrCode, Search, ShoppingBag, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { Tile } from '../ui';
+import { IconeComida, type Icone } from '../ui';
 import { useEffect, useMemo, useState } from 'react';
 import { Estado } from './estado';
 import BarraInferior from './BarraInferior';
@@ -21,7 +24,7 @@ export function Localizacao({ ir }: Estado) {
   };
   return (
     <div className="flex flex-col min-h-screen bg-white px-6 py-10 fade-in justify-center text-center gap-5">
-      <div className="text-7xl">📍</div><h2 className="text-xl font-bold text-gray-800">Onde você quer receber?</h2>
+      <Tile icone={MapPin} tamanho={80} className="rounded-[28px] mb-4" /><h2 className="text-xl font-bold text-gray-800">Onde você quer receber?</h2>
       <p className="text-sm text-gray-500">Usamos sua localização apenas para mostrar restaurantes que entregam perto de você.</p>
       {msg && <p className="text-xs text-red-500">{msg}</p>}
       <Botao bloco variante="destaque" onClick={pedir}>USAR MINHA LOCALIZAÇÃO</Botao>
@@ -66,9 +69,9 @@ export function Endereco({ ir, setEndereco }: Estado) {
 /* ── Início ──────────────────────────────────────────────────── */
 function CartaoRestaurante({ r, ir, abrir }: { r: RestauranteResumo; ir: Estado['ir']; abrir: Estado['abrirLoja'] }) {
   return (
-    <button onClick={() => { abrir(r.id); ir('restaurante'); }} className="w-full text-left flex gap-3 border border-gray-100 rounded-xl overflow-hidden hover:bg-gray-50 transition">
-      <div className="w-24 h-20 flex items-center justify-center text-4xl bg-gray-100 flex-shrink-0">{r.capaUrl ? <img src={r.capaUrl} alt="" className="w-full h-full object-cover" /> : r.icone}</div>
-      <div className="flex-1 py-3 pr-3 min-w-0"><p className="font-semibold text-sm text-gray-800 truncate">{r.nome}</p><p className="text-xs text-gray-500 truncate">{r.culinaria}</p>
+    <button onClick={() => { abrir(r.id); ir('restaurante'); }} className="w-full text-left flex gap-2 items-center bg-white border border-[#E2EAF2] rounded-3xl overflow-hidden hover:border-[#BFDDF7] hover:shadow-[0_14px_30px_-20px_rgba(16,45,80,0.5)] transition">
+      <div className="w-[88px] h-[88px] m-2 rounded-[20px] flex items-center justify-center bg-[#DCEEFF] text-[#102D50] overflow-hidden flex-shrink-0">{r.capaUrl ? <img src={r.capaUrl} alt="" className="w-full h-full object-cover" /> : <IconeComida chave={r.icone} nome={r.culinaria} size={36} strokeWidth={1.5} />}</div>
+      <div className="flex-1 py-3 pr-3 min-w-0"><p className="font-extrabold text-[15px] text-[#102D50] tracking-tight truncate">{r.nome}</p><p className="text-xs text-gray-500 truncate">{r.culinaria}</p>
         <div className="flex items-center gap-2 mt-1 flex-wrap text-xs text-gray-500"><Estrelas nota={r.nota} /><span>•</span><span>{r.tempoMin} min</span><span>•</span><span className={r.taxaEntrega === 0 ? 'text-green-500' : ''}>{r.taxaEntrega === 0 ? 'Entrega grátis' : moeda(r.taxaEntrega)}</span></div></div>
     </button>
   );
@@ -79,16 +82,31 @@ export function Inicio(e: Estado) {
   const cats = useAsync(s => svc.categoriasCulinaria(s), [], [] as { id: string; nome: string; icone: string }[]);
   const perfil = useAsync(s => svc.perfilCliente(s), [], null as Awaited<ReturnType<typeof svc.perfilCliente>> | null);
   return (
-    <div className="flex flex-col bg-white min-h-screen pb-20 fade-in">
-      <div className="px-5 pt-6 pb-3"><button onClick={() => e.ir('endereco')} className="text-left"><p className="text-xs text-gray-400 uppercase tracking-wider">📍 Entregar em</p>
-        <p className="text-sm font-semibold text-gray-800">{e.endereco ? `${e.endereco.logradouro}, ${e.endereco.numero} ▾` : 'Adicionar endereço ▾'}</p></button>
-        <p className="text-base font-semibold text-gray-700 mt-2">{perfil.data ? `Olá, ${perfil.data.nome.split(' ')[0]}! ` : 'Olá! '}<span className="text-orange-500">Bom apetite!</span></p></div>
-      <div className="px-5 mb-4"><button onClick={() => e.ir('busca')} className="w-full flex items-center bg-gray-100 rounded-xl px-4 py-3 gap-3 text-left"><span>🔍</span><span className="text-sm text-gray-400">Buscar pratos e restaurantes</span></button></div>
-      {cats.data.length > 0 && <div className="px-5 mb-5"><div className="flex gap-4 overflow-x-auto pb-1 scrollable">{cats.data.map(c => (
-        <button key={c.id} onClick={() => e.ir('busca')} className="flex flex-col items-center gap-1 min-w-fit"><div className="w-14 h-14 rounded-full bg-orange-50 flex items-center justify-center text-2xl">{c.icone}</div><span className="text-xs text-gray-500">{c.nome}</span></button>))}</div></div>}
+    <div className="flex flex-col bg-[#F4F9FF] min-h-screen pb-24 fade-in">
+      <div className="px-5 pt-6 pb-6 rounded-b-[32px] bg-[#102D50] text-white relative overflow-hidden">
+        <div aria-hidden className="absolute -right-16 -top-20 w-56 h-56 rounded-full bg-[#287BB8]/30 blur-2xl" />
+        <div className="relative flex items-center justify-between gap-3">
+          <button onClick={() => e.ir('endereco')} className="text-left min-w-0">
+            <p className="text-[11px] text-white/60 uppercase tracking-[0.18em] font-semibold flex items-center gap-1"><MapPin size={12} strokeWidth={2} /> Entregar em</p>
+            <p className="text-sm font-bold flex items-center gap-1 truncate">{e.endereco ? `${e.endereco.logradouro}, ${e.endereco.numero}` : 'Adicionar endereço'}<ChevronDown size={16} strokeWidth={2} /></p>
+          </button>
+          <button onClick={() => e.ir('perfil')} aria-label="Perfil" className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-extrabold text-sm">{perfil.data?.nome?.[0]?.toUpperCase() ?? '?'}</button>
+        </div>
+        <h1 className="relative font-display text-[26px] leading-tight font-extrabold tracking-tight mt-5">{perfil.data ? `Olá, ${perfil.data.nome.split(' ')[0]}.` : 'Olá.'}<br /><span className="text-[#9CCCF2]">O que vai pedir hoje?</span></h1>
+        <button onClick={() => e.ir('busca')} className="relative mt-4 w-full flex items-center bg-white rounded-2xl px-4 py-3.5 gap-3 text-left shadow-[0_12px_24px_-14px_rgba(0,0,0,0.5)]"><Search size={18} strokeWidth={2} className="text-[#174B7A]" /><span className="text-sm text-[#718096]">Buscar pratos e restaurantes</span></button>
+      </div>
+      {cats.data.length > 0 && <div className="px-5 pt-6"><TituloSecao>Categorias</TituloSecao><div className="flex gap-3 overflow-x-auto pb-1 scrollable">{cats.data.map(c => (
+        <button key={c.id} onClick={() => e.ir('busca')} className="flex flex-col items-center gap-2 min-w-[72px] group"><span className="w-[68px] h-[68px] rounded-[22px] bg-white border border-[#E2EAF2] text-[#102D50] flex items-center justify-center shadow-[0_8px_20px_-14px_rgba(16,45,80,0.5)] transition group-hover:bg-[#102D50] group-hover:text-white"><IconeComida chave={c.icone} nome={c.nome} size={30} /></span><span className="text-xs font-semibold text-[#4A5A6E]">{c.nome}</span></button>))}</div></div>}
+      <div className="px-5 pt-6"><div className="rounded-[28px] p-5 text-white relative overflow-hidden" style={{ background: 'linear-gradient(135deg,#0B1F38,#102D50 55%,#174B7A)' }}>
+        <div aria-hidden className="absolute -right-6 -bottom-8 w-36 h-36 rounded-full border-[18px] border-white/5" />
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9CCCF2]"><Sparkles size={13} strokeWidth={2} /> Entrega com código</span>
+        <p className="font-display font-extrabold text-lg leading-snug mt-2 max-w-[230px]">Seu pedido só é entregue com o código de 5 dígitos.</p>
+        <p className="text-xs text-white/60 mt-1.5 max-w-[240px]">Ele aparece aqui no app assim que o entregador retirar na loja.</p>
+      </div></div>
+      <div className="h-6" />
       <div className="px-5">{rest.semApi && <div className="mb-4"><AvisoSemApi /></div>}
         <TituloSecao>Restaurantes perto de você</TituloSecao>
-        <Carga carregando={rest.carregando} erro={rest.erro} onTentar={rest.recarregar} vazio={rest.data.length === 0} iconeVazio="🍽️" tituloVazio="Nenhum restaurante disponível" textoVazio="Ainda não há restaurantes atendendo o seu endereço.">
+        <Carga carregando={rest.carregando} erro={rest.erro} onTentar={rest.recarregar} vazio={rest.data.length === 0} iconeVazio={UtensilsCrossed} tituloVazio="Nenhum restaurante disponível" textoVazio="Ainda não há restaurantes atendendo o seu endereço.">
           <div className="flex flex-col gap-3">{rest.data.map(r => <CartaoRestaurante key={r.id} r={r} ir={e.ir} abrir={e.abrirLoja} />)}</div></Carga></div>
       <BarraInferior ativa="inicio" ir={e.ir} />
     </div>
@@ -105,7 +123,7 @@ export function Busca(e: Estado) {
     <div className="flex flex-col bg-white min-h-screen pb-20 fade-in">
       <div className="px-5 pt-6 pb-3"><Campo autoFocus placeholder="Buscar pratos e restaurantes" value={busca} onChange={setBusca} /></div>
       <div className="px-5 mb-4 flex gap-2 overflow-x-auto scrollable">{filtros.map(([k, r]) => <Chip key={k} ativo={filtro === k} onClick={() => setFiltro(k)}>{r}</Chip>)}</div>
-      <div className="px-5"><Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0} iconeVazio="🔍" tituloVazio="Nenhum restaurante encontrado" textoVazio="Tente outro nome ou filtro.">
+      <div className="px-5"><Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0} iconeVazio={Search} tituloVazio="Nenhum restaurante encontrado" textoVazio="Tente outro nome ou filtro.">
         <div className="flex flex-col gap-3">{req.data.map(r => <CartaoRestaurante key={r.id} r={r} ir={e.ir} abrir={e.abrirLoja} />)}</div></Carga></div>
       <BarraInferior ativa="busca" ir={e.ir} />
     </div>
@@ -132,16 +150,16 @@ export function Restaurante(e: Estado) {
   if (!lojaId) return <div className="min-h-screen bg-white"><CabecalhoTela titulo="Restaurante" aoVoltar={() => ir('inicio')} /><EstadoVazio titulo="Nenhum restaurante selecionado" /></div>;
   return (
     <div className="flex flex-col bg-white min-h-screen pb-32 fade-in">
-      <div className="relative h-40 flex items-center justify-center text-7xl" style={{ background: 'linear-gradient(135deg,#1a1a1a,#3d1f00)' }}>{l?.capaUrl ? <img src={l.capaUrl} alt="" className="absolute inset-0 w-full h-full object-cover" /> : (l?.icone ?? '🍽️')}
-        <button onClick={() => ir('inicio')} aria-label="Voltar" className="absolute top-4 left-4 bg-white/80 rounded-full w-9 h-9 flex items-center justify-center">←</button></div>
+      <div className="relative h-40 flex items-center justify-center text-7xl" style={{ background: 'linear-gradient(135deg,#102D50,#174B7A 60%,#287BB8)' }}>{l?.capaUrl ? <img src={l.capaUrl} alt="" className="absolute inset-0 w-full h-full object-cover" /> : <IconeComida chave={l?.icone} nome={l?.culinaria} size={64} strokeWidth={1.25} className="text-white/90" />}
+        <button onClick={() => ir('inicio')} aria-label="Voltar" className="absolute top-4 left-4 bg-white/80 rounded-full w-9 h-9 flex items-center justify-center"><ArrowLeft className="ico" aria-hidden /></button></div>
       <div className="px-5 py-4"><Carga carregando={loja.carregando} erro={loja.erro} onTentar={loja.recarregar} vazio={!l} tituloVazio="Restaurante indisponível">{l && <>
         <h2 className="text-xl font-bold text-gray-800">{l.nome}</h2><p className="text-sm text-gray-500">{l.culinaria}</p>
-        <div className="flex items-center gap-3 mt-2 flex-wrap text-xs text-gray-500"><Estrelas nota={l.nota} /><span>{l.totalAvaliacoes} avaliações</span><span>🕐 {l.tempoEntregaMin} min</span><span>{l.taxaEntrega === 0 ? 'Entrega grátis' : `Entrega ${moeda(l.taxaEntrega)}`}</span></div>
+        <div className="flex items-center gap-3 mt-2 flex-wrap text-xs text-gray-500"><Estrelas nota={l.nota} /><span>{l.totalAvaliacoes} avaliações</span><span><Clock3 className="ico" aria-hidden /> {l.tempoEntregaMin} min</span><span>{l.taxaEntrega === 0 ? 'Entrega grátis' : `Entrega ${moeda(l.taxaEntrega)}`}</span></div>
         {!l.aberta || !l.aceitandoPedidos ? <p className="mt-3 bg-yellow-50 border border-yellow-200 text-yellow-800 text-xs rounded-xl px-3 py-2">Este restaurante não está recebendo pedidos agora.</p> : null}</>}</Carga></div>
       <div className="px-5"><TituloSecao>Cardápio</TituloSecao>
-        <Carga carregando={cardapio.carregando} erro={cardapio.erro} onTentar={cardapio.recarregar} vazio={cardapio.data.produtos.filter(p => p.disponivel).length === 0} iconeVazio="🍽️" tituloVazio="Cardápio vazio" textoVazio="Este restaurante ainda não cadastrou produtos.">
+        <Carga carregando={cardapio.carregando} erro={cardapio.erro} onTentar={cardapio.recarregar} vazio={cardapio.data.produtos.filter(p => p.disponivel).length === 0} iconeVazio={UtensilsCrossed} tituloVazio="Cardápio vazio" textoVazio="Este restaurante ainda não cadastrou produtos.">
           <div className="flex flex-col gap-3">{cardapio.data.produtos.filter(p => p.disponivel && p.estoque > 0).map(p => (
-            <div key={p.id} className="flex gap-3 border border-gray-100 rounded-xl p-3"><div className="w-20 h-20 rounded-xl bg-gray-100 flex items-center justify-center text-4xl overflow-hidden flex-shrink-0">{p.imagemUrl ? <img src={p.imagemUrl} alt="" className="w-full h-full object-cover" /> : p.icone}</div>
+            <div key={p.id} className="flex gap-3 border border-gray-100 rounded-xl p-3"><div className="w-20 h-20 rounded-xl bg-gray-100 flex items-center justify-center text-4xl overflow-hidden flex-shrink-0">{p.imagemUrl ? <img src={p.imagemUrl} alt="" className="w-full h-full object-cover" /> : <IconeComida chave={p.icone} nome={p.nome} size={30} className="text-[#174B7A]" />}</div>
               <div className="flex-1 min-w-0"><p className="font-semibold text-sm text-gray-800">{p.nome}</p><p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{p.descricao}</p>
                 <div className="flex items-center justify-between mt-2"><div><span className="font-bold text-red-500">{moeda(p.preco)}</span>{p.precoOriginal ? <span className="text-xs text-gray-400 line-through ml-1">{moeda(p.precoOriginal)}</span> : null}</div>
                   {qtd(p.id) > 0 ? <div className="flex items-center gap-2"><button aria-label="Remover um" onClick={() => remover(p.id)} className="w-7 h-7 rounded-full bg-gray-100 font-bold">−</button><span className="text-sm font-bold">{qtd(p.id)}</span><button aria-label="Adicionar um" onClick={() => adicionar(p)} className="w-7 h-7 rounded-full bg-red-500 text-white font-bold">+</button></div>
@@ -169,8 +187,8 @@ export function Carrinho(e: Estado) {
   };
   return (
     <div className="flex flex-col bg-white min-h-screen fade-in"><CabecalhoTela titulo="Sua sacola" aoVoltar={() => ir(lojaId ? 'restaurante' : 'inicio')} />
-      <div className="flex-1 px-5">{carrinho.length === 0 ? <EstadoVazio icone="🛒" titulo="Sua sacola está vazia" acao={<Botao variante="suave" onClick={() => ir('inicio')}>Ver restaurantes</Botao>} /> : <>
-        {carrinho.map(i => <div key={i.produtoId} className="flex gap-3 items-center mb-4"><div className="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-3xl">{i.icone}</div><div className="flex-1 min-w-0"><p className="font-semibold text-sm text-gray-800">{i.nome}</p><p className="text-sm text-gray-600">{moeda(i.preco)}</p></div>
+      <div className="flex-1 px-5">{carrinho.length === 0 ? <EstadoVazio icone={ShoppingBag} titulo="Sua sacola está vazia" acao={<Botao variante="suave" onClick={() => ir('inicio')}>Ver restaurantes</Botao>} /> : <>
+        {carrinho.map(i => <div key={i.produtoId} className="flex gap-3 items-center mb-4"><div className="w-14 h-14 rounded-[18px] bg-[#DCEEFF] text-[#102D50] flex items-center justify-center"><IconeComida chave={i.icone} nome={i.nome} size={26} /></div><div className="flex-1 min-w-0"><p className="font-semibold text-sm text-gray-800">{i.nome}</p><p className="text-sm text-gray-600">{moeda(i.preco)}</p></div>
           <div className="flex items-center gap-2"><button aria-label="Diminuir" onClick={() => alterar(i.produtoId, -1)} className="w-8 h-8 rounded-full bg-gray-100 font-bold">−</button><span className="font-bold w-5 text-center">{i.quantidade}</span><button aria-label="Aumentar" onClick={() => alterar(i.produtoId, 1)} className="w-8 h-8 rounded-full bg-red-500 text-white font-bold">+</button></div></div>)}
         <div className="flex gap-2 mt-2"><div className="flex-1"><Campo placeholder="Cupom de desconto" value={codigo} onChange={x => { setCodigo(x); setErro(null); }} mascara={x => x.toUpperCase().replace(/[^A-Z0-9_-]/g, '')} erro={erro ?? undefined} /></div><Botao carregando={aplicando} onClick={aplicar} className="h-[46px]">Aplicar</Botao></div>
         {cupom && <p className="text-xs text-green-600 mt-2">Cupom {cupom.codigo} aplicado. <button className="underline" onClick={() => setCupom(null)}>remover</button></p>}
@@ -183,8 +201,8 @@ export function Carrinho(e: Estado) {
 }
 
 /* ── Pagamento ───────────────────────────────────────────────── */
-const metodos: { id: MetodoPagamento; rotulo: string; icone: string }[] = [
-  { id: 'pix', rotulo: 'PIX', icone: '💠' }, { id: 'cartao_app', rotulo: 'Cartão pelo app', icone: '💳' }, { id: 'dinheiro_loja', rotulo: 'Dinheiro na entrega', icone: '💵' }, { id: 'cartao_loja', rotulo: 'Cartão na entrega', icone: '🧾' },
+const metodos: { id: MetodoPagamento; rotulo: string; icone: Icone }[] = [
+  { id: 'pix', rotulo: 'PIX', icone: QrCode }, { id: 'cartao_app', rotulo: 'Cartão pelo app', icone: CreditCard }, { id: 'dinheiro_loja', rotulo: 'Dinheiro na entrega', icone: Banknote }, { id: 'cartao_loja', rotulo: 'Cartão na entrega', icone: HandCoins },
 ];
 export function Pagamento(e: Estado) {
   const { carrinho, setCarrinho, ir, endereco, cupom, setCupom, metodo, setMetodo, cartaoId, setCartaoId, setPedidoId } = e; const lojaId = carrinho[0]?.lojaId ?? null;
@@ -205,17 +223,17 @@ export function Pagamento(e: Estado) {
     } catch (x) { setErro(mensagemDeErro(x)); } finally { setOcupado(false); }
   };
   if (pix) return (
-    <div className="flex flex-col min-h-screen bg-white px-6 py-10 fade-in text-center gap-4 justify-center"><div className="text-6xl">💠</div><h2 className="text-xl font-bold">Pague com PIX</h2><p className="text-sm text-gray-500">Copie o código e pague no app do seu banco. O pedido é confirmado automaticamente.</p>
+    <div className="flex flex-col min-h-screen bg-white px-6 py-10 fade-in text-center gap-4 justify-center"><Tile icone={QrCode} tamanho={80} className="rounded-[28px] mb-4" /><h2 className="text-xl font-bold">Pague com PIX</h2><p className="text-sm text-gray-500">Copie o código e pague no app do seu banco. O pedido é confirmado automaticamente.</p>
       <textarea readOnly value={pix} rows={4} className="w-full border border-dashed border-gray-300 rounded-xl p-3 text-xs bg-gray-50 break-all" />
-      <Botao bloco variante="contorno" onClick={() => { void navigator.clipboard?.writeText(pix); setCopiado(true); }}>{copiado ? '✓ CÓDIGO COPIADO' : 'COPIAR CÓDIGO'}</Botao><Botao bloco onClick={() => ir('acompanhar')}>ACOMPANHAR PEDIDO</Botao></div>
+      <Botao bloco variante="contorno" onClick={() => { void navigator.clipboard?.writeText(pix); setCopiado(true); }}>{copiado ? 'CÓDIGO COPIADO' : 'COPIAR CÓDIGO'}</Botao><Botao bloco onClick={() => ir('acompanhar')}>ACOMPANHAR PEDIDO</Botao></div>
   );
   return (
     <div className="flex flex-col bg-white min-h-screen fade-in pb-8"><CabecalhoTela titulo="Pagamento" aoVoltar={() => ir('carrinho')} />
       <div className="px-5 space-y-4">
         <Cartao className="p-4 flex items-center justify-between gap-3"><div className="min-w-0"><p className="text-xs text-gray-400">Entregar em</p><p className="text-sm font-semibold text-gray-800 truncate">{endereco ? `${endereco.logradouro}, ${endereco.numero} — ${endereco.bairro}` : 'Nenhum endereço selecionado'}</p></div><Botao pequeno variante="suave" onClick={() => ir('endereco')}>{endereco ? 'Trocar' : 'Adicionar'}</Botao></Cartao>
         <h3 className="font-bold text-gray-800">Forma de pagamento</h3>
-        <div className="flex flex-col gap-2">{metodos.map(m => <button key={m.id} onClick={() => setMetodo(m.id)} aria-pressed={metodo === m.id} className={`flex items-center gap-4 p-4 border rounded-xl text-left ${metodo === m.id ? 'border-red-500 bg-red-50' : 'border-gray-100'}`}><span className="text-2xl">{m.icone}</span><span className="font-semibold text-gray-700">{m.rotulo}</span></button>)}</div>
-        {metodo === 'cartao_app' && <div className="space-y-2"><Carga carregando={cartoes.carregando} erro={cartoes.erro} onTentar={cartoes.recarregar} vazio={cartoes.data.length === 0} iconeVazio="💳" tituloVazio="Nenhum cartão salvo" textoVazio="Cadastre um cartão para pagar pelo app.">
+        <div className="flex flex-col gap-2">{metodos.map(m => <button key={m.id} onClick={() => setMetodo(m.id)} aria-pressed={metodo === m.id} className={`flex items-center gap-4 p-4 border rounded-xl text-left ${metodo === m.id ? 'border-red-500 bg-red-50' : 'border-gray-100'}`}><Tile icone={m.icone} tamanho={42} tom={metodo === m.id ? 'escuro' : 'claro'} /><span className="font-semibold text-gray-700">{m.rotulo}</span></button>)}</div>
+        {metodo === 'cartao_app' && <div className="space-y-2"><Carga carregando={cartoes.carregando} erro={cartoes.erro} onTentar={cartoes.recarregar} vazio={cartoes.data.length === 0} iconeVazio={CreditCard} tituloVazio="Nenhum cartão salvo" textoVazio="Cadastre um cartão para pagar pelo app.">
           {cartoes.data.map(c => <button key={c.id} onClick={() => setCartaoId(c.id)} className={`w-full flex justify-between p-3 border rounded-xl text-sm ${cartaoId === c.id ? 'border-red-500 bg-red-50' : 'border-gray-100'}`}><span>{c.bandeira} •••• {c.final}</span><span className="text-gray-400">{c.validade}</span></button>)}</Carga>
           <Botao variante="suave" pequeno onClick={() => ir('cartao')}>+ Adicionar cartão</Botao></div>}
         <Campo rotulo="Observações para o restaurante" placeholder="Ex.: sem cebola" value={obs} onChange={setObs} maxLength={200} />

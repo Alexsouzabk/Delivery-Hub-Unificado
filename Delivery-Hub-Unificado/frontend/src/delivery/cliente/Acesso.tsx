@@ -1,3 +1,5 @@
+import { Check, ChefHat, Circle, MailCheck, MapPinned, ShoppingBag, Wind } from 'lucide-react';
+import { Tile } from '../ui';
 import { useEffect, useState } from 'react';
 import { Estado } from './estado';
 import { APP_NAME, APP_TAGLINE, API_CONFIGURADA } from '../config';
@@ -11,7 +13,7 @@ export function Splash({ ir }: Estado) {
   useEffect(() => { const t = setTimeout(() => ir('onboarding'), 2000); return () => clearTimeout(t); }, [ir]);
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-white fade-in">
-      <div className="w-24 h-24 rounded-3xl flex items-center justify-center text-6xl shadow-xl" style={{ background: 'linear-gradient(135deg,#287BB8,#174B7A)' }}>🍔</div>
+      <Tile icone={Wind} tom="escuro" tamanho={88} className="rounded-[28px] shadow-[0_20px_40px_-18px_rgba(16,45,80,0.8)]" />
       <h1 className="text-3xl font-black tracking-widest mt-5" style={{ color: '#287BB8' }}>{APP_NAME.toUpperCase()}</h1>
       <p className="text-xs text-gray-400 tracking-widest mt-1">{APP_TAGLINE.toUpperCase()}</p>
       <div className="absolute bottom-16 flex gap-2">{[0, 0.2, 0.4].map(d => <div key={d} className="w-2 h-2 rounded-full bg-orange-400 animate-bounce" style={{ animationDelay: `${d}s` }} />)}</div>
@@ -20,16 +22,16 @@ export function Splash({ ir }: Estado) {
 }
 
 const slides = [
-  { icone: '🛍️', titulo: 'Todos os seus favoritos', texto: 'Peça suas comidas preferidas em um só lugar. Você faz o pedido, a gente cuida do resto.' },
-  { icone: '👨‍🍳', titulo: 'Peça de quem você confia', texto: 'Restaurantes da sua região, com cardápio e avaliações de quem já pediu.' },
-  { icone: '🛵', titulo: 'Entrega rápida e acompanhada', texto: 'Acompanhe seu pedido em tempo real até a sua porta.' },
+  { icone: ShoppingBag, titulo: 'Todos os seus favoritos', texto: 'Peça suas comidas preferidas em um só lugar. Você faz o pedido, a gente cuida do resto.' },
+  { icone: ChefHat, titulo: 'Peça de quem você confia', texto: 'Restaurantes da sua região, com cardápio e avaliações de quem já pediu.' },
+  { icone: MapPinned, titulo: 'Entrega rápida e acompanhada', texto: 'Acompanhe seu pedido em tempo real até a sua porta.' },
 ];
 export function Onboarding({ ir }: Estado) {
   const [i, setI] = useState(0); const s = slides[i];
   return (
     <div className="flex flex-col items-center justify-between min-h-screen bg-white px-6 py-12 fade-in">
       <div className="flex-1 flex flex-col items-center justify-center gap-6 w-full">
-        <div className="w-40 h-40 rounded-full bg-orange-50 flex items-center justify-center text-7xl bounce-in" key={i}>{s.icone}</div>
+        <div className="w-44 h-44 rounded-[48px] bg-[#DCEEFF] text-[#102D50] flex items-center justify-center bounce-in shadow-[inset_0_0_0_10px_#EEF7FF]" key={i}><s.icone size={76} strokeWidth={1.25} aria-hidden /></div>
         <h2 className="text-2xl font-bold text-center text-gray-800">{s.titulo}</h2>
         <p className="text-center text-gray-500 text-sm leading-relaxed">{s.texto}</p>
         <div className="flex gap-2">{slides.map((_, k) => <button key={k} aria-label={`Slide ${k + 1}`} onClick={() => setI(k)} className={`h-2 rounded-full transition-all ${k === i ? 'w-6 bg-red-500' : 'w-2 bg-gray-300'}`} />)}</div>
@@ -78,7 +80,7 @@ export function Cadastro({ ir, setTelefoneCadastro }: Estado) {
         <Campo rotulo="Nome completo" autoComplete="name" value={f.valores.nome} onChange={x => f.definir('nome', x)} erro={f.erros.nome} />
         <Campo rotulo="E-mail" type="email" autoComplete="email" value={f.valores.email} onChange={x => f.definir('email', x)} erro={f.erros.email} />
         <CampoSenha rotulo="Senha" autoComplete="new-password" value={f.valores.senha} onChange={x => f.definir('senha', x)} erro={f.erros.senha} />
-        {f.valores.senha && <ul className="text-xs space-y-1">{reqs.map(r => <li key={r.rotulo} className={r.ok ? 'text-green-600' : 'text-gray-400'}>{r.ok ? '✓' : '○'} {r.rotulo}</li>)}</ul>}
+        {f.valores.senha && <ul className="text-xs space-y-1">{reqs.map(r => <li key={r.rotulo} className={r.ok ? 'text-green-600' : 'text-gray-400'}>{r.ok ? <Check className="ico" aria-hidden /> : <Circle className="ico" aria-hidden />} {r.rotulo}</li>)}</ul>}
         <label className="flex items-start gap-3 text-xs text-gray-500"><input type="checkbox" className="mt-0.5 accent-red-500 w-4 h-4" checked={f.valores.termos} onChange={e => { f.definir('termos', e.target.checked); setErroTermos(undefined); }} />
           <span>Concordo com os <span className="text-blue-500">Termos de Uso</span> e a <span className="text-blue-500">Política de Privacidade</span>.</span></label>
         {erroTermos && <p className="text-red-500 text-xs -mt-2">{erroTermos}</p>}
@@ -142,7 +144,7 @@ export function VerifiqueEmail({ ir, emailRecuperacao }: Estado) {
   return (
     <div className="flex flex-col min-h-screen bg-white px-6 py-6 fade-in">
       <CabecalhoTela titulo="Verifique seu e-mail" aoVoltar={() => ir('esqueci-senha')} />
-      <div className="text-center py-10"><div className="text-6xl mb-4">📧</div><p className="text-sm text-gray-600">Se <strong>{emailRecuperacao}</strong> estiver cadastrado, você receberá as instruções em instantes.</p><p className="text-xs text-gray-400 mt-3">Confira também a caixa de spam.</p></div>
+      <div className="text-center py-10"><Tile icone={MailCheck} tamanho={80} className="rounded-[28px] mb-4" /><p className="text-sm text-gray-600">Se <strong>{emailRecuperacao}</strong> estiver cadastrado, você receberá as instruções em instantes.</p><p className="text-xs text-gray-400 mt-3">Confira também a caixa de spam.</p></div>
       <Botao bloco onClick={() => ir('entrar')}>VOLTAR AO LOGIN</Botao>
     </div>
   );

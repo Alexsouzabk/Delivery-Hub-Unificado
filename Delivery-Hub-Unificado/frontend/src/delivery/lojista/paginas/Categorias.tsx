@@ -1,3 +1,5 @@
+import { LayoutGrid, Pencil, Plus, Trash2 } from 'lucide-react';
+import { IconeComida } from '../../ui';
 import { PropsPagina } from '../LojistaApp';
 import { useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
@@ -17,9 +19,9 @@ export default function Categorias(_props: PropsPagina) {
   const [excluindo, setExcluindo] = useState<Categoria | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [apagando, setApagando] = useState(false);
-  const f = useFormulario({ nome: '', icone: '🍽️' }, regras);
+  const f = useFormulario({ nome: '', icone: 'prato' }, regras);
 
-  const abrir = (c: Categoria | 'nova') => { setEdicao(c); f.resetar(c === 'nova' ? { nome: '', icone: '🍽️' } : { nome: c.nome, icone: c.icone }); };
+  const abrir = (c: Categoria | 'nova') => { setEdicao(c); f.resetar(c === 'nova' ? { nome: '', icone: 'prato' } : { nome: c.nome, icone: c.icone }); };
 
   const salvar = async () => {
     const ok = await f.enviar(async d => {
@@ -44,21 +46,21 @@ export default function Categorias(_props: PropsPagina) {
       <AlertaErro mensagem={erro} />
       <div className="flex justify-between items-center">
         <p className="text-gray-500 text-sm">{req.data.length} categoria(s) cadastrada(s)</p>
-        <Botao onClick={() => abrir('nova')}>➕ Nova categoria</Botao>
+        <Botao onClick={() => abrir('nova')}><Plus className="ico" aria-hidden /> Nova categoria</Botao>
       </div>
       <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0}
-        iconeVazio="🗂️" tituloVazio="Nenhuma categoria cadastrada" textoVazio="Crie categorias para organizar o seu cardápio."
+        iconeVazio={LayoutGrid} tituloVazio="Nenhuma categoria cadastrada" textoVazio="Crie categorias para organizar o seu cardápio."
         acaoVazio={<Botao onClick={() => abrir('nova')}>Criar primeira categoria</Botao>}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {req.data.map(c => (
             <Cartao key={c.id} className="p-5 flex items-center gap-4 hover:shadow-md transition">
-              <div className="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center text-3xl flex-shrink-0">{c.icone}</div>
+              <div className="w-14 h-14 rounded-[18px] bg-[#DCEEFF] text-[#102D50] flex items-center justify-center flex-shrink-0"><IconeComida chave={c.icone} nome={c.nome} size={26} /></div>
               <div className="flex-1 min-w-0">
                 <h4 className="font-bold text-gray-800 truncate">{c.nome}</h4>
                 <p className="text-sm text-gray-500">{c.totalProdutos} produto{c.totalProdutos !== 1 ? 's' : ''}</p>
                 <div className="flex gap-2 mt-2">
-                  <Botao pequeno variante="contorno" onClick={() => abrir(c)}>✏️ Editar</Botao>
-                  <Botao pequeno variante="perigo" onClick={() => setExcluindo(c)}>🗑️ Excluir</Botao>
+                  <Botao pequeno variante="contorno" onClick={() => abrir(c)}><Pencil className="ico" aria-hidden /> Editar</Botao>
+                  <Botao pequeno variante="perigo" onClick={() => setExcluindo(c)}><Trash2 className="ico" aria-hidden /> Excluir</Botao>
                 </div>
               </div>
             </Cartao>
@@ -74,7 +76,7 @@ export default function Categorias(_props: PropsPagina) {
               <p className="text-sm font-medium text-gray-700 mb-2">Ícone</p>
               <div className="grid grid-cols-7 gap-1.5">
                 {ICONES_COMIDA.map(e => (
-                  <button key={e} type="button" onClick={() => f.definir('icone', e)} className={`h-10 rounded-lg text-xl ${f.valores.icone === e ? 'bg-red-100 ring-2 ring-red-400' : 'bg-gray-50 hover:bg-gray-100'}`}>{e}</button>
+                  <button key={e} type="button" onClick={() => f.definir('icone', e)} title={e} className={`h-10 rounded-xl flex items-center justify-center text-[#102D50] ${f.valores.icone === e ? 'bg-red-100 ring-2 ring-red-400' : 'bg-gray-50 hover:bg-gray-100'}`}><IconeComida chave={e} size={20} /></button>
                 ))}
               </div>
             </div>

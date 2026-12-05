@@ -1,3 +1,4 @@
+import { Check, Gauge, History, Navigation, UserRound, Wallet, type LucideIcon } from 'lucide-react';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { EntregadorScreen } from '../types/entregador';
 import { cn } from '../utils/cn';
@@ -30,21 +31,21 @@ export const TelaCadastro = ({ aoVoltar, passo, titulo, subtitulo, rodape, child
 );
 
 /* ── Barra inferior (igual à do cliente: ícone ativo em vermelho) ── */
-const itens: { id: EntregadorScreen; rotulo: string; d: string }[] = [
-  { id: 'home', rotulo: 'Início', d: 'M3 12L12 3l9 9v9a1 1 0 01-1 1h-5v-5H9v5H4a1 1 0 01-1-1v-9z' },
-  { id: 'corridas', rotulo: 'Corridas', d: 'M12 2a10 10 0 100 20 10 10 0 000-20zM12 8v4l3 3' },
-  { id: 'ganhos', rotulo: 'Ganhos', d: 'M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6' },
-  { id: 'historico', rotulo: 'Histórico', d: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5a2 2 0 002 2h2a2 2 0 002-2' },
-  { id: 'perfil', rotulo: 'Perfil', d: 'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 3a4 4 0 100 8 4 4 0 000-8z' },
+const itens: { id: EntregadorScreen; rotulo: string; icone: LucideIcon }[] = [
+  { id: 'home', rotulo: 'Início', icone: Gauge },
+  { id: 'corridas', rotulo: 'Corridas', icone: Navigation },
+  { id: 'ganhos', rotulo: 'Ganhos', icone: Wallet },
+  { id: 'historico', rotulo: 'Histórico', icone: History },
+  { id: 'perfil', rotulo: 'Perfil', icone: UserRound },
 ];
 export function BarraInferior({ ativa, ir, emEntrega }: { ativa: EntregadorScreen; ir: (t: EntregadorScreen) => void; emEntrega: boolean }) {
   return (
-    <nav aria-label="Navegação" className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-white border-t border-gray-100 flex justify-around py-3 z-50 shadow-lg">
+    <nav aria-label="Navegação" className="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[366px] bg-[#102D50] rounded-[26px] flex justify-around px-2 py-2 z-50 shadow-[0_18px_40px_-16px_rgba(16,45,80,0.75)]">
       {itens.map(i => (
-        <button key={i.id} onClick={() => ir(i.id)} className="flex flex-col items-center gap-1 relative" aria-current={ativa === i.id ? 'page' : undefined}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={ativa === i.id ? '#174B7A' : '#9CA3AF'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={i.d} /></svg>
-          {i.id === 'corridas' && emEntrega && <span className="absolute -top-0.5 right-0 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white" />}
-          <span className={cn('text-xs', ativa === i.id ? 'text-red-500 font-semibold' : 'text-gray-400')}>{i.rotulo}</span>
+        <button key={i.id} onClick={() => ir(i.id)} className="flex flex-col items-center gap-0.5 relative" aria-current={ativa === i.id ? 'page' : undefined}>
+          <span className={cn('w-11 h-9 rounded-2xl flex items-center justify-center transition', ativa === i.id ? 'bg-white text-[#102D50]' : 'text-white/60')}><i.icone size={20} strokeWidth={1.9} aria-hidden /></span>
+          {i.id === 'corridas' && emEntrega && <span className="absolute -top-0.5 right-0 w-2.5 h-2.5 rounded-full bg-[#58A9E8] border-2 border-[#102D50]" />}
+          <span className={cn('text-[10px] font-semibold', ativa === i.id ? 'text-white' : 'text-white/55')}>{i.rotulo}</span>
         </button>
       ))}
     </nav>
@@ -79,7 +80,7 @@ export function EnvioFoto({ rotulo, dica, camera, enviar, aoEnviado, concluido }
 
   return (
     <div className="border border-gray-100 rounded-2xl p-4 bg-gray-50">
-      <div className="flex items-center justify-between mb-3"><p className="font-semibold text-sm text-gray-800">{rotulo}</p>{enviado && <span className="text-xs text-green-600 font-semibold">✓ Enviado</span>}</div>
+      <div className="flex items-center justify-between mb-3"><p className="font-semibold text-sm text-gray-800">{rotulo}</p>{enviado && <span className="text-xs text-green-600 font-semibold"><Check className="ico" aria-hidden /> Enviado</span>}</div>
       <div className="h-44 rounded-xl bg-white border border-dashed border-gray-300 flex items-center justify-center overflow-hidden">
         {previa ? <img src={previa} alt={rotulo} className="w-full h-full object-cover" /> : <span className="text-sm text-gray-400 px-6 text-center">{dica ?? 'Nenhuma imagem selecionada'}</span>}
       </div>

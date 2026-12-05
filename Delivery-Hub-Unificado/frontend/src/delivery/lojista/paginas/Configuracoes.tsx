@@ -66,7 +66,7 @@ export default function Configuracoes({ loja, aoAtualizarLoja }: PropsPagina) {
         nome: d.nome.trim(), descricao: d.descricao.trim(), culinaria: d.culinaria.trim(), telefone: somenteDigitos(d.telefone), email: d.email.trim(), cnpj: somenteDigitos(d.cnpj),
         endereco: { cep: somenteDigitos(d.cep), logradouro: d.logradouro.trim(), numero: d.numero.trim(), complemento: d.complemento.trim(), bairro: d.bairro.trim(), cidade: d.cidade.trim(), uf: d.uf },
         horaAbertura: d.horaAbertura, horaFechamento: d.horaFechamento, tempoEntregaMin: Number(d.tempoEntregaMin), taxaEntrega: parseMoeda(d.taxaEntrega), pedidoMinimo: parseMoeda(d.pedidoMinimo),
-        icone: loja?.icone ?? '🍽️', logoUrl: loja?.logoUrl, capaUrl: loja?.capaUrl, aberta: loja?.aberta ?? false, aceitandoPedidos: loja?.aceitandoPedidos ?? false,
+        icone: loja?.icone ?? 'prato', logoUrl: loja?.logoUrl, capaUrl: loja?.capaUrl, aberta: loja?.aberta ?? false, aceitandoPedidos: loja?.aceitandoPedidos ?? false,
         dadosBancarios: { banco: d.banco, tipoConta: d.tipoConta as 'corrente' | 'poupanca', agencia: d.agencia, conta: d.conta, digito: d.digito, chavePix: d.chavePix.trim() || undefined },
       });
       aoAtualizarLoja(atualizada);

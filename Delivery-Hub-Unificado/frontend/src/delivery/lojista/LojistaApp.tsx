@@ -1,3 +1,4 @@
+import { BookOpenText, ChartNoAxesCombined, ChefHat, LayoutDashboard, LayoutGrid, MessageSquareQuote, ReceiptText, Settings2, Store, TicketPercent, Wallet } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import PainelShell, { ItemMenu } from '../painel/PainelShell';
 import LoginPainel from '../painel/LoginPainel';
@@ -20,15 +21,15 @@ import Configuracoes from './paginas/Configuracoes';
 export type PaginaLojista = 'inicio' | 'pedidos' | 'desempenho' | 'financeiro' | 'cardapio' | 'categorias' | 'promocoes' | 'avaliacoes' | 'configuracoes';
 
 const menu: ItemMenu<PaginaLojista>[] = [
-  { id: 'inicio', rotulo: 'Início', icone: '🏠' },
-  { id: 'pedidos', rotulo: 'Pedidos', icone: '📋' },
-  { id: 'desempenho', rotulo: 'Desempenho', icone: '📈' },
-  { id: 'financeiro', rotulo: 'Financeiro', icone: '💰' },
-  { id: 'cardapio', rotulo: 'Cardápio', icone: '🍽️' },
-  { id: 'categorias', rotulo: 'Categorias', icone: '🗂️' },
-  { id: 'promocoes', rotulo: 'Promoções', icone: '🏷️' },
-  { id: 'avaliacoes', rotulo: 'Avaliações', icone: '⭐' },
-  { id: 'configuracoes', rotulo: 'Configurações', icone: '⚙️' },
+  { id: 'inicio', rotulo: 'Início', icone: LayoutDashboard },
+  { id: 'pedidos', rotulo: 'Pedidos', icone: ReceiptText },
+  { id: 'desempenho', rotulo: 'Desempenho', icone: ChartNoAxesCombined },
+  { id: 'financeiro', rotulo: 'Financeiro', icone: Wallet },
+  { id: 'cardapio', rotulo: 'Cardápio', icone: BookOpenText },
+  { id: 'categorias', rotulo: 'Categorias', icone: LayoutGrid },
+  { id: 'promocoes', rotulo: 'Promoções', icone: TicketPercent },
+  { id: 'avaliacoes', rotulo: 'Avaliações', icone: MessageSquareQuote },
+  { id: 'configuracoes', rotulo: 'Configurações', icone: Settings2 },
 ];
 
 export type PropsPagina = { loja: Loja | null; navegar: (p: PaginaLojista) => void; aoAtualizarLoja: (l: Loja) => void };
@@ -50,7 +51,7 @@ export default function LojistaApp({ aoSair }: { aoSair: () => void }) {
   }, [logado]);
 
   if (!logado) {
-    return <LoginPainel perfil="lojista" titulo="Painel do Restaurante" subtitulo="Gerencie seu negócio" icone="🏪" aoEntrar={aoEntrar} aoVoltar={aoSair} />;
+    return <LoginPainel perfil="lojista" titulo="Painel do Restaurante" subtitulo="Gerencie seu negócio" icone={ChefHat} aoEntrar={aoEntrar} aoVoltar={aoSair} />;
   }
 
   const loja = lojaReq.data;
@@ -65,7 +66,7 @@ export default function LojistaApp({ aoSair }: { aoSair: () => void }) {
   return (
     <PainelShell
       marca={loja?.nome ?? 'Meu restaurante'} subtitulo={loja ? `${loja.endereco.cidade}/${loja.endereco.uf}` : 'Painel do lojista'}
-      icone={loja?.icone ?? '🏪'} itens={menu} ativo={pagina} aoNavegar={setPagina}
+      icone={Store} itens={menu} ativo={pagina} aoNavegar={setPagina}
       aoSair={async () => { await sair(); aoSair(); }} titulo={titulo} nomeUsuario={loja?.nome}
       topo={<>
         {novos > 0 && <button onClick={() => setPagina('pedidos')}><Selo tom="amarelo">{novos} novo{novos > 1 ? 's' : ''}</Selo></button>}

@@ -1,3 +1,4 @@
+import { Pencil, Plus, TicketPercent, Trash2 } from 'lucide-react';
 import { PropsPagina } from '../LojistaApp';
 import { useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
@@ -65,8 +66,8 @@ export default function Promocoes(_props: PropsPagina) {
     <div className="space-y-5">
       {req.semApi && <AvisoSemApi />}
       <AlertaErro mensagem={erro} />
-      <div className="flex justify-between items-center"><p className="text-sm text-gray-500">{req.data.length} cupom(ns)</p><Botao onClick={() => abrir('novo')}>➕ Novo cupom</Botao></div>
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0} iconeVazio="🏷️" tituloVazio="Nenhum cupom criado" textoVazio="Crie cupons para atrair novos clientes.">
+      <div className="flex justify-between items-center"><p className="text-sm text-gray-500">{req.data.length} cupom(ns)</p><Botao onClick={() => abrir('novo')}><Plus className="ico" aria-hidden /> Novo cupom</Botao></div>
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={req.data.length === 0} iconeVazio={TicketPercent} tituloVazio="Nenhum cupom criado" textoVazio="Crie cupons para atrair novos clientes.">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {req.data.map(c => (
             <Cartao key={c.id} className="p-5">
@@ -82,8 +83,8 @@ export default function Promocoes(_props: PropsPagina) {
               <div className="h-1.5 bg-gray-100 rounded-full mt-2 overflow-hidden"><div className="h-full bg-red-400" style={{ width: `${Math.min(100, (c.usos / Math.max(1, c.limiteUso)) * 100)}%` }} /></div>
               <div className="flex gap-2 mt-4">
                 <Botao pequeno bloco variante="contorno" onClick={() => alternar(c)}>{c.ativo ? 'Pausar' : 'Ativar'}</Botao>
-                <Botao pequeno bloco variante="contorno" onClick={() => abrir(c)}>✏️ Editar</Botao>
-                <Botao pequeno variante="perigo" onClick={() => setExcluindo(c)}>🗑️</Botao>
+                <Botao pequeno bloco variante="contorno" onClick={() => abrir(c)}><Pencil className="ico" aria-hidden /> Editar</Botao>
+                <Botao pequeno variante="perigo" onClick={() => setExcluindo(c)}><Trash2 className="ico" aria-hidden /></Botao>
               </div>
             </Cartao>
           ))}

@@ -1,3 +1,4 @@
+import { Landmark, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
 import { exportarLancamentosUrl, obterFinanceiro } from '../../services/lojista';
@@ -40,7 +41,7 @@ export default function Financeiro({ loja, navegar }: PropsPagina) {
         </div>
       </div>
 
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!r} iconeVazio="💰" tituloVazio="Sem lançamentos para exibir" textoVazio="Escolha um período para consultar os valores.">
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!r} iconeVazio={Wallet} tituloVazio="Sem lançamentos para exibir" textoVazio="Escolha um período para consultar os valores.">
         {r && <>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Cartao className="p-6"><p className="text-xs text-gray-400 font-bold uppercase mb-1">Total de vendas (bruto)</p><p className="text-2xl font-black text-gray-800">{moeda(r.totalBruto)}</p>
@@ -81,7 +82,7 @@ export default function Financeiro({ loja, navegar }: PropsPagina) {
       </Carga>
 
       <Cartao className="p-6 flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-4"><div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-2xl">🏦</div>
+        <div className="flex items-center gap-4"><div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-2xl"><Landmark className="ico" aria-hidden /></div>
           <div><h4 className="font-bold text-gray-800">Dados bancários</h4>
             {banco?.conta ? <p className="text-xs text-gray-500">{banco.banco} · Ag. {banco.agencia} · Conta {banco.conta}-{banco.digito}{banco.chavePix ? ` · PIX cadastrado` : ''}</p>
               : <p className="text-xs text-gray-500">Nenhuma conta cadastrada. Cadastre para receber seus repasses.</p>}</div></div>

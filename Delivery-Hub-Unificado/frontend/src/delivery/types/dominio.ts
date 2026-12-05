@@ -116,6 +116,8 @@ export type Acompanhamento = {
   pedidoId: string; codigo: string; status: StatusPedido; previsaoMin: number | null;
   etapas: { rotulo: string; concluida: boolean }[];
   entregador: { nome: string; telefone: string; fotoUrl?: string | null } | null;
+  /** Código de 5 dígitos: só vem depois que o entregador retira o pedido. */
+  codigoEntrega?: string | null;
 };
 export type PerfilCliente = { id: string; nome: string; email: string; telefone: string; fotoUrl?: string | null; codigoIndicacao?: string };
 export type ResumoPedidoCliente = {

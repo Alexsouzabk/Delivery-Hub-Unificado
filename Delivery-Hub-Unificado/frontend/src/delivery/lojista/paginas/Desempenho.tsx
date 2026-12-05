@@ -1,3 +1,4 @@
+import { CircleX, Clock3, CreditCard, Timer, TrendingUp } from 'lucide-react';
 import { PropsPagina } from '../LojistaApp';
 import { useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
@@ -46,7 +47,7 @@ export default function Desempenho(_props: PropsPagina) {
         {([['vendas', 'Vendas'], ['operacao', 'Operação'], ['cardapio', 'Cardápio']] as const).map(([id, r]) => <Chip key={id} ativo={aba === id} onClick={() => setAba(id)}>{r}</Chip>)}
       </div>
 
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!d} iconeVazio="📈" tituloVazio="Sem dados de desempenho" textoVazio="Os indicadores aparecem assim que houver pedidos no período.">
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={!d} iconeVazio={TrendingUp} tituloVazio="Sem dados de desempenho" textoVazio="Os indicadores aparecem assim que houver pedidos no período.">
         {d && aba === 'vendas' && (
           <div className="space-y-6 fade-in">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -56,15 +57,15 @@ export default function Desempenho(_props: PropsPagina) {
               <Indicador rotulo="Novos clientes" valor={numero(d.novosClientes)} />
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Cartao className="p-6"><h3 className="font-bold text-gray-800 mb-4">🕐 Horários com mais vendas</h3><Barras vazio="Sem vendas no período." itens={d.horarios.map(h => ({ rotulo: h.faixa, valor: h.vendas }))} /></Cartao>
-              <Cartao className="p-6"><h3 className="font-bold text-gray-800 mb-4">💳 Formas de pagamento</h3><Barras vazio="Sem vendas no período." itens={d.pagamentos.map(p => ({ rotulo: p.metodo, valor: p.vendas }))} /></Cartao>
+              <Cartao className="p-6"><h3 className="font-bold text-gray-800 mb-4"><Clock3 className="ico" aria-hidden /> Horários com mais vendas</h3><Barras vazio="Sem vendas no período." itens={d.horarios.map(h => ({ rotulo: h.faixa, valor: h.vendas }))} /></Cartao>
+              <Cartao className="p-6"><h3 className="font-bold text-gray-800 mb-4"><CreditCard className="ico" aria-hidden /> Formas de pagamento</h3><Barras vazio="Sem vendas no período." itens={d.pagamentos.map(p => ({ rotulo: p.metodo, valor: p.vendas }))} /></Cartao>
             </div>
           </div>
         )}
         {d && aba === 'operacao' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 fade-in">
-            <Indicador icone="⏱️" rotulo="Tempo médio de preparo" valor={d.tempoMedioPreparoMin != null ? `${Math.round(d.tempoMedioPreparoMin)} min` : '—'} />
-            <Indicador icone="❌" rotulo="Taxa de cancelamento" valor={d.taxaCancelamento != null ? percentual(d.taxaCancelamento) : '—'} />
+            <Indicador icone={Timer} rotulo="Tempo médio de preparo" valor={d.tempoMedioPreparoMin != null ? `${Math.round(d.tempoMedioPreparoMin)} min` : '—'} />
+            <Indicador icone={CircleX} rotulo="Taxa de cancelamento" valor={d.taxaCancelamento != null ? percentual(d.taxaCancelamento) : '—'} />
           </div>
         )}
         {d && aba === 'cardapio' && (

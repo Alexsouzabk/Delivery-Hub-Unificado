@@ -1,3 +1,4 @@
+import { MessageCircle, Reply, Star } from 'lucide-react';
 import { useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
 import { listarAvaliacoes, responderAvaliacao } from '../../services/lojista';
@@ -32,16 +33,16 @@ export default function Avaliacoes({ loja }: PropsPagina) {
       {req.semApi && <AvisoSemApi />}
       <AlertaErro mensagem={erro} />
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <Indicador icone="⭐" rotulo="Nota média" valor={media != null ? media.toFixed(1).replace('.', ',') : loja?.nota != null ? loja.nota.toFixed(1).replace('.', ',') : '—'} />
-        <Indicador icone="💬" rotulo="Avaliações" valor={req.data.length} />
-        <Indicador icone="↩️" rotulo="Sem resposta" valor={req.data.filter(a => !a.resposta).length} />
+        <Indicador icone={Star} rotulo="Nota média" valor={media != null ? media.toFixed(1).replace('.', ',') : loja?.nota != null ? loja.nota.toFixed(1).replace('.', ',') : '—'} />
+        <Indicador icone={MessageCircle} rotulo="Avaliações" valor={req.data.length} />
+        <Indicador icone={Reply} rotulo="Sem resposta" valor={req.data.filter(a => !a.resposta).length} />
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1">
         <Chip ativo={filtro === 'todas'} onClick={() => setFiltro('todas')}>Todas</Chip>
         <Chip ativo={filtro === 'sem_resposta'} onClick={() => setFiltro('sem_resposta')}>Sem resposta</Chip>
-        {[5, 4, 3, 2, 1].map(n => <Chip key={n} ativo={filtro === n} onClick={() => setFiltro(n)}>{n} ⭐</Chip>)}
+        {[5, 4, 3, 2, 1].map(n => <Chip key={n} ativo={filtro === n} onClick={() => setFiltro(n)}>{n} <Star className="ico" aria-hidden /></Chip>)}
       </div>
-      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={lista.length === 0} iconeVazio="⭐" tituloVazio="Nenhuma avaliação por aqui" textoVazio="As avaliações dos clientes aparecerão após as primeiras entregas.">
+      <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={lista.length === 0} iconeVazio={Star} tituloVazio="Nenhuma avaliação por aqui" textoVazio="As avaliações dos clientes aparecerão após as primeiras entregas.">
         <div className="space-y-4">
           {lista.map(a => (
             <Cartao key={a.id} className="p-5">
@@ -50,7 +51,7 @@ export default function Avaliacoes({ loja }: PropsPagina) {
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-start gap-2">
                     <div><p className="font-semibold text-gray-800">{a.clienteNome}</p><p className="text-xs text-gray-400">{dataCurta(a.criadoEm)} · {a.itens}</p></div>
-                    <span className="text-sm">{'⭐'.repeat(a.nota)}</span>
+                    <span className="inline-flex gap-0.5">{Array.from({ length: a.nota }, (_, k) => <Star key={k} size={14} className="fill-[#58A9E8] text-[#58A9E8]" />)}</span>
                   </div>
                   <p className="text-sm text-gray-600 mt-2">{a.comentario}</p>
                   {a.resposta ? (
@@ -60,7 +61,7 @@ export default function Avaliacoes({ loja }: PropsPagina) {
                       <AreaTexto rows={3} value={texto} onChange={x => { setTexto(x); setErroCampo(undefined); }} erro={erroCampo} maxLength={500} placeholder="Escreva uma resposta educada e objetiva…" />
                       <div className="flex gap-2"><Botao pequeno variante="contorno" onClick={() => { setRespondendo(null); setTexto(''); }}>Cancelar</Botao><Botao pequeno carregando={enviando} onClick={() => enviar(a.id)}>Enviar resposta</Botao></div>
                     </div>
-                  ) : <Botao pequeno variante="suave" className="mt-3" onClick={() => { setRespondendo(a.id); setTexto(''); setErroCampo(undefined); }}>↩️ Responder</Botao>}
+                  ) : <Botao pequeno variante="suave" className="mt-3" onClick={() => { setRespondendo(a.id); setTexto(''); setErroCampo(undefined); }}><Reply className="ico" aria-hidden /> Responder</Botao>}
                 </div>
               </div>
             </Cartao>

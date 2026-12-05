@@ -1,3 +1,5 @@
+import { CircleCheck, Pencil, Plus, ShoppingBag, Star, Timer, Trash2, UtensilsCrossed } from 'lucide-react';
+import { IconeComida } from '../../ui';
 import { useMemo, useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
 import { atualizarProduto, criarProduto, excluirProduto, listarCategorias, listarProdutos } from '../../services/lojista';
@@ -10,7 +12,7 @@ import { Categoria, Produto } from '../../types/dominio';
 import { AlertaErro, AreaTexto, AvisoSemApi, Botao, Campo, Carga, Cartao, Confirmacao, Estrelas, Indicador, Modal, Selo, Seletor } from '../../ui';
 import { PropsPagina } from '../LojistaApp';
 
-const vazio = { nome: '', descricao: '', preco: '', precoOriginal: '', categoriaId: '', icone: '🍽️', estoque: '0', tempoPreparoMin: '20', disponivel: true, destaque: false };
+const vazio = { nome: '', descricao: '', preco: '', precoOriginal: '', categoriaId: '', icone: 'prato', estoque: '0', tempoPreparoMin: '20', disponivel: true, destaque: false };
 
 const regras = {
   nome: [v.min(2, 'Informe o nome do produto'), v.max(80)],
@@ -80,8 +82,8 @@ export default function Cardapio({ navegar }: PropsPagina) {
       <AlertaErro mensagem={erro} />
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="flex-1"><Campo placeholder="Buscar produto…" value={busca} onChange={setBusca} /></div>
-        <Seletor value={catFiltro} onChange={setCatFiltro} placeholder="Todas as categorias" opcoes={cats.data.map(c => ({ valor: c.id, rotulo: `${c.icone} ${c.nome}` }))} />
-        <Botao disabled={semCategorias} onClick={() => abrir('novo')} title={semCategorias ? 'Crie uma categoria primeiro' : undefined}>➕ Novo produto</Botao>
+        <Seletor value={catFiltro} onChange={setCatFiltro} placeholder="Todas as categorias" opcoes={cats.data.map(c => ({ valor: c.id, rotulo: c.nome }))} />
+        <Botao disabled={semCategorias} onClick={() => abrir('novo')} title={semCategorias ? 'Crie uma categoria primeiro' : undefined}><Plus className="ico" aria-hidden /> Novo produto</Botao>
       </div>
       {semCategorias && !prod.semApi && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 text-sm text-yellow-800 flex items-center justify-between gap-3">
@@ -90,19 +92,19 @@ export default function Cardapio({ navegar }: PropsPagina) {
         </div>
       )}
       <div className="grid grid-cols-3 gap-3">
-        <Indicador rotulo="Total" valor={prod.data.length} icone="🍽️" />
-        <Indicador rotulo="Ativos" valor={prod.data.filter(p => p.disponivel).length} icone="✅" />
-        <Indicador rotulo="Destaques" valor={prod.data.filter(p => p.destaque).length} icone="⭐" />
+        <Indicador rotulo="Total" valor={prod.data.length} icone={UtensilsCrossed} />
+        <Indicador rotulo="Ativos" valor={prod.data.filter(p => p.disponivel).length} icone={CircleCheck} />
+        <Indicador rotulo="Destaques" valor={prod.data.filter(p => p.destaque).length} icone={Star} />
       </div>
 
       <Carga carregando={prod.carregando} erro={prod.erro} onTentar={prod.recarregar} vazio={lista.length === 0}
-        iconeVazio="🍽️" tituloVazio={prod.data.length ? 'Nenhum produto encontrado' : 'Seu cardápio está vazio'} textoVazio={prod.data.length ? 'Ajuste os filtros.' : 'Cadastre o primeiro produto para começar a vender.'}>
+        iconeVazio={UtensilsCrossed} tituloVazio={prod.data.length ? 'Nenhum produto encontrado' : 'Seu cardápio está vazio'} textoVazio={prod.data.length ? 'Ajuste os filtros.' : 'Cadastre o primeiro produto para começar a vender.'}>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {lista.map(p => (
             <Cartao key={p.id} className={`overflow-hidden ${p.disponivel ? '' : 'opacity-70'}`}>
               <div className="relative h-28 flex items-center justify-center text-5xl bg-gray-50">
-                {p.imagemUrl ? <img src={p.imagemUrl} alt={p.nome} className="w-full h-full object-cover" /> : p.icone}
-                <div className="absolute top-2 right-2 flex gap-1">{p.destaque && <Selo tom="amarelo">★ Destaque</Selo>}{!p.disponivel && <Selo>Inativo</Selo>}</div>
+                {p.imagemUrl ? <img src={p.imagemUrl} alt={p.nome} className="w-full h-full object-cover" /> : <IconeComida chave={p.icone} nome={p.nome} size={28} className="text-[#174B7A]" />}
+                <div className="absolute top-2 right-2 flex gap-1">{p.destaque && <Selo tom="amarelo"><Star className="ico" aria-hidden /> Destaque</Selo>}{!p.disponivel && <Selo>Inativo</Selo>}</div>
               </div>
               <div className="p-4">
                 <div className="flex justify-between items-start mb-1 gap-2">
@@ -112,16 +114,16 @@ export default function Cardapio({ navegar }: PropsPagina) {
                 <p className="text-xs text-gray-400 mb-1">{nomeCat(p.categoriaId)}</p>
                 <p className="text-xs text-gray-500 mb-2 line-clamp-2">{p.descricao}</p>
                 <div className="flex items-center gap-3 text-xs text-gray-400 mb-3 flex-wrap">
-                  <Estrelas nota={p.nota} /><span>🛒 {p.totalVendas}</span><span>⏱️ {p.tempoPreparoMin} min</span>
+                  <Estrelas nota={p.nota} /><span><ShoppingBag className="ico" aria-hidden /> {p.totalVendas}</span><span><Timer className="ico" aria-hidden /> {p.tempoPreparoMin} min</span>
                   <span className={`font-semibold ${p.estoque > 0 ? 'text-green-500' : 'text-red-500'}`}>{p.estoque > 0 ? `${p.estoque} em estoque` : 'Sem estoque'}</span>
                 </div>
                 <div className="flex gap-2">
-                  <Botao pequeno bloco variante={p.disponivel ? 'suave' : 'contorno'} onClick={() => alternar(p, 'disponivel')}>{p.disponivel ? '✓ Ativo' : '○ Inativo'}</Botao>
-                  <Botao pequeno bloco variante={p.destaque ? 'suave' : 'contorno'} onClick={() => alternar(p, 'destaque')}>{p.destaque ? '★ Destaque' : '☆ Destacar'}</Botao>
+                  <Botao pequeno bloco variante={p.disponivel ? 'suave' : 'contorno'} onClick={() => alternar(p, 'disponivel')}>{p.disponivel ? 'Ativo' : 'Inativo'}</Botao>
+                  <Botao pequeno bloco variante={p.destaque ? 'suave' : 'contorno'} onClick={() => alternar(p, 'destaque')}>{p.destaque ? 'Destaque' : 'Destacar'}</Botao>
                 </div>
                 <div className="flex gap-2 mt-2">
-                  <Botao pequeno bloco variante="contorno" onClick={() => abrir(p)}>✏️ Editar</Botao>
-                  <Botao pequeno bloco variante="perigo" onClick={() => setExcluindo(p)}>🗑️ Excluir</Botao>
+                  <Botao pequeno bloco variante="contorno" onClick={() => abrir(p)}><Pencil className="ico" aria-hidden /> Editar</Botao>
+                  <Botao pequeno bloco variante="perigo" onClick={() => setExcluindo(p)}><Trash2 className="ico" aria-hidden /> Excluir</Botao>
                 </div>
               </div>
             </Cartao>
@@ -138,7 +140,7 @@ export default function Cardapio({ navegar }: PropsPagina) {
               <Campo rotulo="Preço (R$) *" inputMode="decimal" placeholder="0,00" value={f.valores.preco} onChange={x => f.definir('preco', x)} erro={f.erros.preco} />
               <Campo rotulo="Preço original (R$)" inputMode="decimal" placeholder="Opcional" value={f.valores.precoOriginal} onChange={x => f.definir('precoOriginal', x)} erro={f.erros.precoOriginal} ajuda="Preencha para exibir como promoção" />
             </div>
-            <Seletor rotulo="Categoria *" value={f.valores.categoriaId} onChange={x => f.definir('categoriaId', x)} erro={f.erros.categoriaId} placeholder="Selecione" opcoes={cats.data.map(c => ({ valor: c.id, rotulo: `${c.icone} ${c.nome}` }))} />
+            <Seletor rotulo="Categoria *" value={f.valores.categoriaId} onChange={x => f.definir('categoriaId', x)} erro={f.erros.categoriaId} placeholder="Selecione" opcoes={cats.data.map(c => ({ valor: c.id, rotulo: c.nome }))} />
             <div className="grid grid-cols-2 gap-3">
               <Campo rotulo="Estoque" inputMode="numeric" value={f.valores.estoque} onChange={x => f.definir('estoque', x.replace(/\D/g, ''))} erro={f.erros.estoque} />
               <Campo rotulo="Preparo (min)" inputMode="numeric" value={f.valores.tempoPreparoMin} onChange={x => f.definir('tempoPreparoMin', x.replace(/\D/g, ''))} erro={f.erros.tempoPreparoMin} />
@@ -146,7 +148,7 @@ export default function Cardapio({ navegar }: PropsPagina) {
             <div>
               <p className="text-sm font-medium text-gray-700 mb-2">Ícone</p>
               <div className="grid grid-cols-9 gap-1.5">
-                {ICONES_COMIDA.map(e => <button key={e} type="button" onClick={() => f.definir('icone', e)} className={`h-9 rounded-lg text-lg ${f.valores.icone === e ? 'bg-red-100 ring-2 ring-red-400' : 'bg-gray-50 hover:bg-gray-100'}`}>{e}</button>)}
+                {ICONES_COMIDA.map(e => <button key={e} type="button" onClick={() => f.definir('icone', e)} title={e} className={`h-9 rounded-xl flex items-center justify-center text-[#102D50] ${f.valores.icone === e ? 'bg-red-100 ring-2 ring-red-400' : 'bg-gray-50 hover:bg-gray-100'}`}><IconeComida chave={e} size={18} /></button>)}
               </div>
             </div>
             <div className="flex gap-6 text-sm">

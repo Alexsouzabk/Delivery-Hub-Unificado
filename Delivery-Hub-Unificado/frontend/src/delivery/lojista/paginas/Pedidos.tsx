@@ -1,3 +1,4 @@
+import { Bike, ClipboardList, MapPin, NotebookPen } from 'lucide-react';
 import { PropsPagina } from '../LojistaApp';
 import { useMemo, useState } from 'react';
 import { useAsync } from '../../lib/useAsync';
@@ -55,7 +56,7 @@ export default function Pedidos(_props: PropsPagina) {
       </div>
 
       <Carga carregando={req.carregando} erro={req.erro} onTentar={req.recarregar} vazio={lista.length === 0}
-        iconeVazio="📋" tituloVazio="Nenhum pedido encontrado" textoVazio={req.data.length ? 'Ajuste os filtros da busca.' : 'Os pedidos recebidos aparecerão aqui.'}>
+        iconeVazio={ClipboardList} tituloVazio="Nenhum pedido encontrado" textoVazio={req.data.length ? 'Ajuste os filtros da busca.' : 'Os pedidos recebidos aparecerão aqui.'}>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {lista.map(o => {
             const prox = proximoStatus[o.status];
@@ -94,7 +95,7 @@ export default function Pedidos(_props: PropsPagina) {
               <div>
                 <p className="font-bold text-gray-800 text-lg">{selecionado.clienteNome}</p>
                 <p className="text-sm text-gray-500">{mascaraTelefone(selecionado.clienteTelefone)}</p>
-                <p className="text-sm text-gray-500">📍 {selecionado.enderecoEntrega}</p>
+                <p className="text-sm text-gray-500"><MapPin className="ico" aria-hidden /> {selecionado.enderecoEntrega}</p>
                 <p className="text-xs text-gray-400 mt-1">{dataHora(selecionado.criadoEm)}</p>
               </div>
               <Selo tom={tomStatusPedido[selecionado.status]}>{rotuloStatusPedido[selecionado.status]}</Selo>
@@ -108,13 +109,13 @@ export default function Pedidos(_props: PropsPagina) {
               {selecionado.desconto > 0 && <div className="px-4 py-2 flex justify-between text-green-600"><span>Desconto</span><span>-{moeda(selecionado.desconto)}</span></div>}
               <div className="px-4 py-3 border-t border-gray-200 flex justify-between font-bold"><span>Total</span><span className="text-red-500">{moeda(selecionado.total)}</span></div>
             </div>
-            {selecionado.observacoes && <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3"><p className="text-xs font-semibold text-yellow-700 mb-1">📝 Observações</p><p className="text-sm text-yellow-800">{selecionado.observacoes}</p></div>}
+            {selecionado.observacoes && <div className="bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3"><p className="text-xs font-semibold text-yellow-700 mb-1"><NotebookPen className="ico" aria-hidden /> Observações</p><p className="text-sm text-yellow-800">{selecionado.observacoes}</p></div>}
             <div className="flex gap-2 flex-wrap text-sm">
               <Selo>{rotuloPagamento[selecionado.metodoPagamento]}</Selo>
               <Selo tom={selecionado.statusPagamento === 'pago' ? 'verde' : selecionado.statusPagamento === 'falhou' ? 'vermelho' : 'amarelo'}>
                 {selecionado.statusPagamento === 'pago' ? 'Pago' : selecionado.statusPagamento === 'falhou' ? 'Pagamento recusado' : 'Pagamento pendente'}
               </Selo>
-              {selecionado.entregador && <Selo tom="azul">🛵 {selecionado.entregador.nome}</Selo>}
+              {selecionado.entregador && <Selo tom="azul"><Bike className="ico" aria-hidden /> {selecionado.entregador.nome}</Selo>}
             </div>
             <div className="flex gap-3">
               {proximoStatus[selecionado.status] && <Botao bloco carregando={processando === selecionado.id} onClick={() => mudarStatus(selecionado, proximoStatus[selecionado.status]!)}>{rotuloAvancar[selecionado.status]}</Botao>}

@@ -18,4 +18,5 @@ export const rotuloPagamento: Record<MetodoPagamento, string> = {
 };
 export const rotuloCupom: Record<TipoCupom, string> = { percentual: 'Percentual', valor_fixo: 'Valor fixo', frete_gratis: 'Frete grátis' };
 
-export const ICONES_COMIDA = ['🍖','🍗','🍔','🥙','🍛','🍕','🍜','🥗','🍱','🦐','🥩','🌮','🌯','🥘','🍲','🐟','🥭','🍰','🧁','🥤','☕','🍵','🧃','🍞','🥐','🍽️'];
+/** Chaves de ícone de comida (traduzidas para Lucide em ui/icones). */
+export const ICONES_COMIDA = ['prato','pizza','hamburguer','sanduiche','japonesa','frutos-do-mar','carne','frango','vegana','salada','sopa','massa','acai','donut','doce','padaria','cafe-da-manha','cafe','cerveja','vinho','bebida','pipoca','mexicana','arabe'];
