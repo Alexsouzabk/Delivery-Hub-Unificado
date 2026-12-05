@@ -31,6 +31,19 @@ d("motoboys e corridas", () => {
   let otherCourierCtx: AuthContext;
   let firstConfirmationCode = "";
 
+  const customerCodeNotices = (orderId: string) => admin.query(
+    "select body from notifications where order_id=$1 and title='Código de confirmação da entrega'",
+    [orderId],
+  );
+  const customerCodeFor = async (orderId: string) => {
+    const { rows } = await customerCodeNotices(orderId);
+    expect(rows).toHaveLength(1);
+    const code = /código de entrega é (\d{5})/.exec(rows[0].body as string)?.[1];
+    if (!code) throw new Error("Código de entrega não encontrado na notificação.");
+    return code;
+  };
+  const wrongCode = (code: string) => (code === "00000" ? "11111" : "00000");
+
   beforeAll(async () => {
     const insertId = async (query: string, values: unknown[]) => (await admin.query(query, values)).rows[0].id as string;
     ids.tenant = await insertId("insert into tenants(name,slug,status) values($1,$2,'active') returning id", ["Courier Teste", `courier-${run}`]);
@@ -177,15 +190,14 @@ d("motoboys e corridas", () => {
       targetId: ids.order,
       courierId: ids.courier,
     }, meta);
-    firstConfirmationCode = offered.confirmationCode;
+    expect(offered.confirmationCode).toBeNull();
     const customerNotice = await admin.query(
       "select body from notifications where order_id=$1 and recipient_user_id=$2 and title='Código de confirmação da entrega'",
       [ids.order, ids.customerUser],
     );
-    expect(customerNotice.rows).toHaveLength(1);
-    expect(customerNotice.rows[0].body).toContain(firstConfirmationCode);
-    const storedHash = (await admin.query("select confirmation_code_hash from delivery_jobs where id=$1", [offered.id])).rows[0].confirmation_code_hash as string;
-    expect(storedHash).not.toBe(offered.confirmationCode);
+    expect(customerNotice.rows).toHaveLength(0);
+    const storedHash = (await admin.query("select confirmation_code_hash from delivery_jobs where id=$1", [offered.id])).rows[0].confirmation_code_hash;
+    expect(storedHash).toBeNull();
     const otherJobs = await withRls({ scope: "tenant", tenantId: ids.tenant, userId: ids.otherCourierUser }, (tx) =>
       tx.select().from(deliveryJobs).where(eq(deliveryJobs.id, offered.id)),
     );
@@ -193,23 +205,28 @@ d("motoboys e corridas", () => {
     const management = await getCourierManagementData(managerCtx);
     expect(management.jobs.some((row) => row.job.id === offered.id)).toBe(true);
     expect(management.readyOrders.some((order) => order.id === ids.order)).toBe(false);
-    expect(JSON.stringify(management.jobs)).not.toContain(storedHash);
+    expect(JSON.stringify(management.jobs)).not.toContain("confirmationCodeHash");
   });
 
   it("atualiza o pedido em cada etapa, exige código e registra tentativas sem concluir após bloqueio", async () => {
     const { dispatchDelivery, performCourierJobAction, getCourierPageData } = await import("@/modules/couriers/service");
     const firstOffer = (await admin.query("select id, confirmation_code_hash from delivery_jobs where order_id=$1", [ids.order])).rows[0];
     const firstJobId = firstOffer.id as string;
-    const confirmationCode = await admin.query("select confirmation_code_hash from delivery_jobs where id=$1", [firstJobId]);
-    expect(confirmationCode.rows[0].confirmation_code_hash).toBeTruthy();
+    expect(firstOffer.confirmation_code_hash).toBeNull();
 
     await performCourierJobAction(courierCtx, { jobId: firstJobId, action: "accept", confirmationCode: "", recipientName: "" }, meta);
+    expect((await customerCodeNotices(ids.order)).rows).toHaveLength(0);
     await performCourierJobAction(courierCtx, { jobId: firstJobId, action: "pickup", confirmationCode: "", recipientName: "" }, meta);
+    firstConfirmationCode = await customerCodeFor(ids.order);
+    expect(firstConfirmationCode).toMatch(/^\d{5}$/);
+    const storedHash = (await admin.query("select confirmation_code_hash from delivery_jobs where id=$1", [firstJobId])).rows[0].confirmation_code_hash as string;
+    expect(storedHash).toBeTruthy();
+    expect(storedHash).not.toContain(firstConfirmationCode);
     await performCourierJobAction(courierCtx, { jobId: firstJobId, action: "transit", confirmationCode: "", recipientName: "" }, meta);
     await expect(performCourierJobAction(courierCtx, {
       jobId: firstJobId,
       action: "deliver",
-      confirmationCode: "0000000000000000",
+      confirmationCode: wrongCode(firstConfirmationCode),
       recipientName: "Recebedor Teste",
     }, meta)).rejects.toThrow("Código incorreto");
     expect((await admin.query("select confirmation_code_attempts from delivery_jobs where id=$1", [firstJobId])).rows[0].confirmation_code_attempts).toBe(1);
@@ -229,19 +246,20 @@ d("motoboys e corridas", () => {
     }, meta);
     await performCourierJobAction(otherCourierCtx, { jobId: secondOffer.id, action: "accept", confirmationCode: "", recipientName: "" }, meta);
     await performCourierJobAction(otherCourierCtx, { jobId: secondOffer.id, action: "pickup", confirmationCode: "", recipientName: "" }, meta);
+    const secondConfirmationCode = await customerCodeFor(ids.lockedOrder);
     await performCourierJobAction(otherCourierCtx, { jobId: secondOffer.id, action: "transit", confirmationCode: "", recipientName: "" }, meta);
     for (let attempt = 0; attempt < 5; attempt++) {
       await expect(performCourierJobAction(otherCourierCtx, {
         jobId: secondOffer.id,
         action: "deliver",
-        confirmationCode: "0000000000000000",
+        confirmationCode: wrongCode(secondConfirmationCode),
         recipientName: "Recebedor Teste",
       }, meta)).rejects.toThrow();
     }
     await expect(performCourierJobAction(otherCourierCtx, {
       jobId: secondOffer.id,
       action: "deliver",
-      confirmationCode: secondOffer.confirmationCode,
+      confirmationCode: secondConfirmationCode,
       recipientName: "Recebedor Teste",
     }, meta)).rejects.toThrow("bloqueado");
     const locked = (await admin.query("select status,confirmation_code_attempts,confirmation_code_locked_at from delivery_jobs where id=$1", [secondOffer.id])).rows[0];

@@ -225,6 +225,13 @@
       "when": 1796432535804,
       "tag": "0031_admin_api",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796437344049,
+      "tag": "0032_delivery_code_on_pickup",
+      "breakpoints": true
     }
   ]
 }

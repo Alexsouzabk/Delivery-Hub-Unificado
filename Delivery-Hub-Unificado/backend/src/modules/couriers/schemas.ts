@@ -52,6 +52,6 @@ export const cancelDeliveryJobSchema = z.object({
 export const courierJobActionSchema = z.object({
   jobId: z.uuid(),
   action: z.enum(["accept", "decline", "pickup", "transit", "deliver"]),
-  confirmationCode: z.string().trim().refine((value) => value === "" || value.length === 16).default(""),
+  confirmationCode: z.string().trim().refine((value) => value === "" || /^\d{5}$/.test(value)).default(""),
   recipientName: z.string().trim().min(2).max(120).default(""),
 });

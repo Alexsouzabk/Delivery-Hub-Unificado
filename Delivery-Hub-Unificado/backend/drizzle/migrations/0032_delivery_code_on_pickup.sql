@@ -1,0 +1,3 @@
+ALTER TABLE "delivery_jobs" ALTER COLUMN "confirmation_code_hash" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "delivery_jobs" ADD CONSTRAINT "delivery_jobs_code_after_pickup_ck" CHECK ("delivery_jobs"."status" NOT IN ('picked_up', 'in_transit', 'delivered') OR "delivery_jobs"."confirmation_code_hash" IS NOT NULL);--> statement-breakpoint
+GRANT UPDATE (confirmation_code_hash) ON delivery_jobs TO deliveryhub_app;

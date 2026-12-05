@@ -125,10 +125,16 @@ export async function dispatchDeliveryAction(_prev: CourierActionState, formData
     revalidatePath("/loja/motoboys");
     revalidatePath("/loja/pedidos");
     revalidatePath("/motoboy");
+    if (result.confirmationCode) {
+      return {
+        ok: true,
+        confirmationCode: result.confirmationCode,
+        message: "Corrida oferecida. Anote o código e compartilhe-o com o cliente; ele não será exibido novamente.",
+      };
+    }
     return {
       ok: true,
-      confirmationCode: result.confirmationCode,
-      message: "Corrida oferecida. Anote o código e compartilhe-o com o cliente; ele não será exibido novamente.",
+      message: "Corrida oferecida. O cliente receberá o código de entrega quando o motoboy retirar o pedido.",
     };
   } catch (error) {
     return domainError(error, "Não foi possível despachar a corrida.");

@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomInt, timingSafeEqual } from "node:crypto";
 import { and, asc, desc, eq, notExists, notInArray, sql } from "drizzle-orm";
 import { withRls, type Tx } from "@/db";
 import {
@@ -98,11 +98,16 @@ async function isRaining(latitude: number, longitude: number) {
   ));
 }
 
-function hashConfirmationCode(code: string) {
-  return createHash("sha256").update(code.trim().toUpperCase()).digest("hex");
+function generateConfirmationCode() {
+  return randomInt(0, 100_000).toString().padStart(5, "0");
 }
 
-function matchesConfirmationCode(code: string, storedHash: string) {
+function hashConfirmationCode(code: string) {
+  return createHash("sha256").update(code.trim()).digest("hex");
+}
+
+function matchesConfirmationCode(code: string, storedHash: string | null) {
+  if (!storedHash) return false;
   const expected = Buffer.from(storedHash, "hex");
   const actual = Buffer.from(hashConfirmationCode(code), "hex");
   return expected.length === actual.length && timingSafeEqual(expected, actual);
@@ -556,9 +561,8 @@ export async function setCourierAvailability(ctx: AuthContext, input: Availabili
 export async function dispatchDelivery(ctx: AuthContext, input: DispatchInput, meta: RequestMeta) {
   requirePermission(ctx, "couriers:manage");
   const scope = await getStoreScope(ctx);
-  const code = randomBytes(8).toString("hex").toUpperCase();
+  const code = input.targetType === "pos_sale" ? generateConfirmationCode() : null;
   let targetAddress = "";
-  let customerCodeNotice: { customerUserId: string; publicNumber: string } | null = null;
   try {
     return await withRls(rlsFromContext(ctx), async (tx) => {
       const [courier] = await tx.select({
@@ -587,8 +591,6 @@ export async function dispatchDelivery(ctx: AuthContext, input: DispatchInput, m
           status: orders.status,
           paymentStatus: orders.paymentStatus,
           deliveryAddress: orders.deliveryAddress,
-          customerUserId: orders.customerUserId,
-          publicNumber: orders.publicNumber,
         }).from(orders).where(and(
           eq(orders.id, input.targetId),
           eq(orders.tenantId, scope.tenantId),
@@ -600,7 +602,6 @@ export async function dispatchDelivery(ctx: AuthContext, input: DispatchInput, m
           throw new ConflictError("O pedido precisa estar em preparo ou aguardando motoboy.");
         }
         targetAddress = `${order.deliveryAddress.street}, ${order.deliveryAddress.number}, ${order.deliveryAddress.neighborhood}, ${order.deliveryAddress.city}/${order.deliveryAddress.state}, ${order.deliveryAddress.postalCode}, Brasil`;
-        customerCodeNotice = { customerUserId: order.customerUserId, publicNumber: order.publicNumber };
       } else {
         const [sale] = await tx.select({
           id: posSales.id,
@@ -646,7 +647,7 @@ export async function dispatchDelivery(ctx: AuthContext, input: DispatchInput, m
         orderId: input.targetType === "order" ? input.targetId : null,
         posSaleId: input.targetType === "pos_sale" ? input.targetId : null,
         earningAmount: fromCents(earningCents),
-        confirmationCodeHash: hashConfirmationCode(code),
+        confirmationCodeHash: code ? hashConfirmationCode(code) : null,
         assignedByUserId: ctx.userId,
       }).returning({ id: deliveryJobs.id });
       if (!job) throw new Error("O banco não retornou a corrida criada.");
@@ -659,16 +660,6 @@ export async function dispatchDelivery(ctx: AuthContext, input: DispatchInput, m
         toStatus: "offered",
         changedByUserId: ctx.userId,
       });
-      if (customerCodeNotice) {
-        await tx.insert(notifications).values({
-          tenantId: scope.tenantId,
-          storeId: scope.storeId,
-          orderId: input.targetId,
-          recipientUserId: customerCodeNotice.customerUserId,
-          title: "Código de confirmação da entrega",
-          body: `A corrida do pedido ${customerCodeNotice.publicNumber} foi solicitada. Seu código é ${code}; informe-o ao motoboy somente quando receber o pedido.`,
-        });
-      }
       await recordAudit(tx, {
         action: "courier.delivery.offered",
         entityType: "delivery_job",
@@ -915,15 +906,30 @@ export async function performCourierJobAction(ctx: AuthContext, input: CourierJo
     }
     const now = new Date();
     await updateTargetStatus(tx, job, transition.to, ctx.userId);
+    const pickupCode = input.action === "pickup" && job.orderId ? generateConfirmationCode() : null;
     const [updated] = await tx.update(deliveryJobs).set({
       status: transition.to,
       ...(input.action === "pickup" ? { pickedUpAt: now } : {}),
+      ...(pickupCode ? { confirmationCodeHash: hashConfirmationCode(pickupCode), confirmationCodeAttempts: 0, confirmationCodeLockedAt: null } : {}),
       ...(input.action === "transit" ? { inTransitAt: now } : {}),
       ...(input.action === "deliver" ? { deliveredAt: now, recipientName } : {}),
       updatedAt: now,
     }).where(and(eq(deliveryJobs.id, job.id), eq(deliveryJobs.status, transition.from)))
       .returning({ id: deliveryJobs.id });
     if (!updated) throw new ConflictError("A corrida foi atualizada por outra pessoa. Atualize a tela.");
+    if (pickupCode && job.orderId) {
+      const [order] = await tx.select({ publicNumber: orders.publicNumber, customerUserId: orders.customerUserId }).from(orders)
+        .where(eq(orders.id, job.orderId)).limit(1);
+      if (!order) throw new NotFoundError("Pedido da corrida não encontrado.");
+      await tx.insert(notifications).values({
+        tenantId: job.tenantId,
+        storeId: job.storeId,
+        orderId: job.orderId,
+        recipientUserId: order.customerUserId,
+        title: "Código de confirmação da entrega",
+        body: `O motoboy retirou o pedido ${order.publicNumber}. Seu código de entrega é ${pickupCode}; informe-o ao motoboy somente quando receber o pedido.`,
+      });
+    }
     await tx.insert(deliveryJobHistory).values({
       jobId: job.id,
       tenantId: job.tenantId,
