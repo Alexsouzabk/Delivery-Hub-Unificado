@@ -232,6 +232,20 @@
       "when": 1796437344049,
       "tag": "0032_delivery_code_on_pickup",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796440000000,
+      "tag": "0033_customer_order_courier",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796438575977,
+      "tag": "0034_engagement",
+      "breakpoints": true
     }
   ]
 }
